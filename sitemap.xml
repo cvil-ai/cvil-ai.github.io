@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://cvil.ai/</loc></url>
+  <url><loc>https://cvil.ai/deepchart</loc></url>
+  <url><loc>https://cvil.ai/benchmarks</loc></url>
+  <url><loc>https://cvil.ai/versus</loc></url>
+  <url><loc>https://cvil.ai/versus/reducto</loc></url>
+  <url><loc>https://cvil.ai/versus/llamaparse</loc></url>
+  <url><loc>https://cvil.ai/versus/extend</loc></url>
+  <url><loc>https://cvil.ai/versus/pulse</loc></url>
+  <url><loc>https://cvil.ai/versus/graph2table</loc></url>
+  <url><loc>https://cvil.ai/versus/webplotdigitizer</loc></url>
+  <url><loc>https://cvil.ai/pricing</loc></url>
+  <url><loc>https://cvil.ai/tools</loc></url>
+  <url><loc>https://cvil.ai/tools/chart-to-csv</loc></url>
+  <url><loc>https://cvil.ai/tools/figure-to-json</loc></url>
+  <url><loc>https://cvil.ai/tools/plot-image-to-data</loc></url>
+  <url><loc>https://cvil.ai/tools/scientific-figure-to-table</loc></url>
+  <url><loc>https://cvil.ai/tools/line-chart-digitizer</loc></url>
+  <url><loc>https://cvil.ai/tools/pdf-chart-extractor</loc></url>
+  <url><loc>https://cvil.ai/llms.txt</loc></url>
+  <url><loc>https://cvil.ai/llms-full.txt</loc></url>
+  <url><loc>https://cvil.ai/auth.md</loc></url>
+  <url><loc>https://cvil.ai/pricing.json</loc></url>
+</urlset>

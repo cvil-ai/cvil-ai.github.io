@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Benchmarks — 96.40% ChartInfo &amp; #2 ParseBench 2 | DeepChart by CVIL</title>
+  <meta name="description" content="Public, reproducible chart extraction benchmarks for DeepChart 9/Dec (7978a05): 96.40% ChartInfo (#1/38) on CC BY 4.0 of190, #2 (88.23) on ParseBench 2 pure-line PDFs, $0.003/chart." />
+  <link rel="canonical" href="https://cvil.ai/benchmarks" />
+  <link rel="alternate" type="text/markdown" href="https://cvil.ai/benchmarks.md" />
+  <style>
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #0f4c81;
+  --accent-soft: #eff6ff;
+  --code-bg: #0f172a;
+  --code-ink: #e2e8f0;
+  --ok: #047857;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.nav {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 60px; gap: 16px; flex-wrap: wrap;
+}
+.brand { font-weight: 800; font-size: 1.05rem; color: var(--ink); letter-spacing: -0.02em; }
+.brand span { color: var(--accent); }
+.nav-links { display: flex; gap: 18px; font-size: 0.92rem; flex-wrap: wrap; }
+main { padding: 40px 0 72px; }
+.badge {
+  display: inline-block; font-size: 0.78rem; font-weight: 600;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); margin-bottom: 14px;
+}
+h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 14px; }
+h2 { font-size: 1.45rem; letter-spacing: -0.02em; margin: 36px 0 12px; }
+h3 { font-size: 1.08rem; margin: 20px 0 8px; }
+p.lead { font-size: 1.12rem; color: var(--muted); max-width: 740px; margin: 0 0 24px; }
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px; margin: 24px 0 32px;
+}
+.stat {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 18px;
+}
+.stat strong { display: block; font-size: 1.5rem; letter-spacing: -0.02em; }
+.stat span { font-size: 0.85rem; color: var(--muted); }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 22px; margin: 20px 0;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+pre {
+  background: var(--code-bg); color: var(--code-ink);
+  padding: 16px 18px; border-radius: 10px; overflow-x: auto;
+  font-size: 0.86rem; line-height: 1.5; margin: 10px 0 16px;
+}
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9em; }
+p code, li code, td code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92rem; background: var(--surface); }
+th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+th { background: #f8fafc; font-weight: 600; }
+tr.highlight td { background: var(--accent-soft); font-weight: 600; }
+.btn {
+  display: inline-block; padding: 10px 16px; border-radius: 8px;
+  font-weight: 600; font-size: 0.92rem; border: 1px solid var(--accent);
+  background: var(--accent); color: #fff; cursor: pointer;
+}
+.btn.secondary { background: var(--surface); color: var(--accent); }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+.dropzone {
+  border: 2px dashed #94a3b8; border-radius: 12px; padding: 28px;
+  text-align: center; background: #f8fafc; transition: border-color .15s;
+}
+.dropzone.drag { border-color: var(--accent); background: var(--accent-soft); }
+.tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.tab-btn {
+  padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--surface); cursor: pointer; font-size: 0.85rem; font-weight: 600;
+}
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.status-line { font-size: 0.88rem; color: var(--muted); margin-top: 10px; }
+.status-line.ok { color: var(--ok); font-weight: 600; }
+.status-line.err { color: #b91c1c; font-weight: 600; }
+footer {
+  border-top: 1px solid var(--border); background: var(--surface);
+  padding: 28px 0; font-size: 0.86rem; color: var(--muted);
+}
+footer .foot-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "DeepChart Open Chart-to-Data Benchmarks (of190 CC BY 4.0 & ParseBench 2 pure_line_121)", "description": "Reproducible benchmark evaluation of DeepChart 9/Dec (7978a05) across 190 CC BY 4.0 scientific charts (96.40% ChartInfo #1/38) and 121 blind ParseBench 2 pure-line PDFs (88.23 #2).", "url": "https://cvil.ai/benchmarks", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "name": "Cambridge Visual Intelligence Labs (CVIL)", "url": "https://cvil.ai"}, "distribution": {"@type": "DataDownload", "contentUrl": "https://github.com/cvil-ai/chart-eval-harness"}}</script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">CVIL <span>DeepChart</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/deepchart">DeepChart API</a>
+        <a href="/benchmarks">Benchmarks</a>
+        <a href="/versus">Compare</a>
+        <a href="/tools">Free Tools</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="https://github.com/cvil-ai">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    
+    <span class="badge">Open Benchmarks · DeepChart 9/Dec (commit 7978a05) · Verified 2026-12-18</span>
+    <h1>DeepChart Benchmarks &amp; Open Evaluation Harness</h1>
+    <p class="lead">
+      Every benchmark number published by CVIL is independently reproducible from our MIT-licensed
+      <a href="https://github.com/cvil-ai/chart-eval-harness"><code>cvil-ai/chart-eval-harness</code></a> repository — including the
+      <strong>190-chart Scientific Styles corpus (CC BY 4.0)</strong>, blind ParseBench 2 PDF outputs scored with
+      unmodified upstream <code>chart_next.py</code>, and live audit scripts hitting <code>https://api.cvil.ai</code>.
+    </p>
+    <div class="btn-row">
+      <a class="btn" href="https://github.com/cvil-ai/chart-eval-harness">Open Harness on GitHub (MIT + CC BY 4.0)</a>
+      <a class="btn secondary" href="/tools/chart-to-csv">Try Live Keyless API</a>
+      <a class="btn secondary" href="/versus">Competitor Comparisons (/versus)</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>96.40%</strong><span>ChartInfo mean on <code>of190</code> (#1/38 · median 99.28%)</span></div>
+      <div class="stat"><strong>#2 (88.23)</strong><span>ParseBench 2 <code>pure_line_121</code> (92.09 single-line)</span></div>
+      <div class="stat"><strong>2.49 s/img</strong><span>Mean latency on pure CPU (0 GPU, 0 PyTorch)</span></div>
+      <div class="stat"><strong>$0.003/chart</strong><span>Public API price · COGS $0.00039 · $0 on failures</span></div>
+    </div>
+
+    <h2>1. The Accuracy–Cost–Latency Frontier (<code>of190</code>, 38 VLMs + 4 Live Document Parsers)</h2>
+    <p>
+      DeepChart sits alone in the top-left Pareto corner of both plots — outperforming both frontier multimodal LLMs and
+      all four specialized document parsers. Every multimodal configuration above <code>95%</code> ChartInfo costs at least
+      <strong>30× more</strong> than DeepChart's <code>$0.003</code> list price (and <strong>230×+ more</strong> than
+      its pure-CPU COGS) while running <strong>5× to 246× slower</strong>. Against live document parsers —
+      <strong>Reducto <code>r-1</code> + Advanced Chart Agent</strong> (<code>90.51%</code> at <code>219.5s</code> &amp; <code>$0.0709</code>),
+      <strong>LlamaParse Agentic Plus v2</strong> (<code>83.10%</code>), <strong>Extend 2.5</strong> (<code>81.80%</code>),
+      and <strong>Pulse Ultra-2 + <code>/charts</code></strong> (<code>38.88%</code>, below the 72% y-axis window) — DeepChart
+      leads on accuracy, F1@5, latency, and price simultaneously.
+    </p>
+    <div class="grid-2">
+      <div><svg viewBox="0 0 760 400" role="img" aria-label="Accuracy vs. Cost per Chart Image (Log Scale)" style="width:100%;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;display:block;">
+<text x="64" y="26" font-size="14" font-weight="700" fill="#0f172a">Accuracy vs. Cost per Chart Image (Log Scale)</text>
+<text x="732" y="26" font-size="11" text-anchor="end" fill="#64748b">Top-left is better · of190 (n=190, 2026-12-18)</text>
+<rect x="64" y="42" width="253.8" height="76.0" fill="#eff6ff" opacity="0.65" />
+<line x1="64" y1="310.9" x2="732" y2="310.9" stroke="#e2e8f0" stroke-width="1" />
+<text x="56" y="314.9" font-size="11" text-anchor="end" fill="#475569">75%</text>
+<line x1="64" y1="252.5" x2="732" y2="252.5" stroke="#e2e8f0" stroke-width="1" />
+<text x="56" y="256.5" font-size="11" text-anchor="end" fill="#475569">80%</text>
+<line x1="64" y1="194.0" x2="732" y2="194.0" stroke="#e2e8f0" stroke-width="1" />
+<text x="56" y="198.0" font-size="11" text-anchor="end" fill="#475569">85%</text>
+<line x1="64" y1="135.5" x2="732" y2="135.5" stroke="#e2e8f0" stroke-width="1" />
+<text x="56" y="139.5" font-size="11" text-anchor="end" fill="#475569">90%</text>
+<line x1="64" y1="77.1" x2="732" y2="77.1" stroke="#e2e8f0" stroke-width="1" />
+<text x="56" y="81.1" font-size="11" text-anchor="end" fill="#475569">95%</text>
+<line x1="97.4" y1="42" x2="97.4" y2="346" stroke="#f1f5f9" stroke-width="1" />
+<text x="97.4" y="364" font-size="11" text-anchor="middle" fill="#475569">$0.0004</text>
+<line x1="240.7" y1="42" x2="240.7" y2="346" stroke="#f1f5f9" stroke-width="1" />
+<text x="240.7" y="364" font-size="11" text-anchor="middle" fill="#475569">$0.003</text>
+<line x1="326.4" y1="42" x2="326.4" y2="346" stroke="#f1f5f9" stroke-width="1" />
+<text x="326.4" y="364" font-size="11" text-anchor="middle" fill="#475569">$0.01</text>
+<line x1="440.8" y1="42" x2="440.8" y2="346" stroke="#f1f5f9" stroke-width="1" />
+<text x="440.8" y="364" font-size="11" text-anchor="middle" fill="#475569">$0.05</text>
+<line x1="539.4" y1="42" x2="539.4" y2="346" stroke="#f1f5f9" stroke-width="1" />
+<text x="539.4" y="364" font-size="11" text-anchor="middle" fill="#475569">$0.20</text>
+<line x1="653.9" y1="42" x2="653.9" y2="346" stroke="#f1f5f9" stroke-width="1" />
+<text x="653.9" y="364" font-size="11" text-anchor="middle" fill="#475569">$1</text>
+<rect x="64" y="42" width="668" height="304" fill="none" stroke="#cbd5e1" stroke-width="1" />
+<text x="398.0" y="388" font-size="12" font-weight="600" text-anchor="middle" fill="#334155">USD per Chart Image (Log Scale — Public API Rates &amp; DeepChart List/COGS)</text>
+<text x="18" y="194.0" font-size="12" font-weight="600" text-anchor="middle" fill="#334155" transform="rotate(-90 18 194.0)">ChartInfo Accuracy (%)</text>
+<polyline points="468.5,248.5 244.4,158.5 237.8,68.3 109.5,62.0 94.9,60.7" fill="none" stroke="#0f4c81" stroke-width="2" stroke-dasharray="5,3" opacity="0.7" />
+<circle cx="637.4" cy="69.0" r="4.5" fill="#10b981" opacity="0.85"><title>GPT 6.2 Astra (Maximum): 95.69% ChartInfo · 333.1s · $0.7930/img</title></circle>
+<text x="629.4" y="63.0" font-size="10" text-anchor="end" fill="#334155">GPT 6.2 Astra (max)</text>
+<circle cx="482.7" cy="70.1" r="4.5" fill="#d97706" opacity="0.85"><title>Claude Fable 5.2 (Low): 95.60% ChartInfo · 13.2s · $0.0901/img</title></circle>
+<text x="489.7" y="74.1" font-size="10" text-anchor="start" fill="#334155">Fable 5.2 (low)</text>
+<circle cx="535.8" cy="72.3" r="4.5" fill="#10b981" opacity="0.85"><title>GPT 6.2 Sol (Maximum): 95.41% ChartInfo · 207.6s · $0.1902/img</title></circle>
+<text x="542.8" y="84.3" font-size="10" text-anchor="start" fill="#334155">GPT 6.2 Sol (max)</text>
+<circle cx="489.5" cy="75.3" r="4.5" fill="#d97706" opacity="0.85"><title>Claude Fable 5.2 (Medium): 95.15% ChartInfo · 14.8s · $0.0992/img</title></circle>
+<circle cx="669.5" cy="77.2" r="4.5" fill="#6366f1" opacity="0.85"><title>Gemini 4 Neon (Maximum): 94.99% ChartInfo · 613.2s · $1.2456/img</title></circle>
+<text x="661.5" y="81.2" font-size="10" text-anchor="end" fill="#334155">4 Neon (max)</text>
+<circle cx="511.0" cy="81.2" r="4.5" fill="#10b981" opacity="0.85"><title>GPT 6.2 Astra (Medium): 94.65% ChartInfo · 35.9s · $0.1341/img</title></circle>
+<circle cx="703.6" cy="85.1" r="4.5" fill="#d97706" opacity="0.85"><title>Claude Fable 5.2 (Maximum): 94.31% ChartInfo · 446.4s · $2.0112/img</title></circle>
+<circle cx="516.8" cy="88.4" r="4.5" fill="#6366f1" opacity="0.85"><title>Gemini 4 Neon (Medium): 94.03% ChartInfo · 77.9s · $0.1454/img</title></circle>
+<circle cx="446.2" cy="88.7" r="4.5" fill="#d97706" opacity="0.85"><title>Claude Opus 5.5 (Medium): 94.01% ChartInfo · 17.9s · $0.0540/img</title></circle>
+<circle cx="416.7" cy="89.6" r="4.5" fill="#10b981" opacity="0.85"><title>GPT 6.2 Sol (Low): 93.93% ChartInfo · 34.6s · $0.0356/img</title></circle>
+<circle cx="496.3" cy="92.9" r="4.5" fill="#10b981" opacity="0.85"><title>GPT 6.2 Astra (Low): 93.65% ChartInfo · 31.7s · $0.1092/img</title></circle>
+<circle cx="438.8" cy="94.8" r="4.5" fill="#10b981" opacity="0.85"><title>GPT 6.2 Sol (Medium): 93.48% ChartInfo · 49.1s · $0.0486/img</title></circle>
+<circle cx="655.4" cy="96.8" r="4.5" fill="#d97706" opacity="0.85"><title>Claude Opus 5.5 (Maximum): 93.31% ChartInfo · 429.1s · $1.0212/img</title></circle>
+<circle cx="549.5" cy="100.9" r="4.5" fill="#6366f1" opacity="0.85"><title>Gemini 4 Carbon (Medium): 92.96% ChartInfo · 197.5s · $0.2306/img</title></circle>
+<circle cx="468.2" cy="103.7" r="4.5" fill="#6366f1" opacity="0.85"><title>Gemini 4 Neon (Low): 92.72% ChartInfo · 38.2s · $0.0735/img</title></circle>
+<circle cx="452.6" cy="110.2" r="4.5" fill="#6366f1" opacity="0.85"><title>Gemini 4 Carbon (Low): 92.17% ChartInfo · 95.3s · $0.0590/img</title></circle>
+<circle cx="651.2" cy="122.6" r="4.5" fill="#6366f1" opacity="0.85"><title>Gemini 4 Carbon (High): 91.11% ChartInfo · 716.6s · $0.9633/img</title></circle>
+<circle cx="405.5" cy="124.4" r="4.5" fill="#d97706" opacity="0.85"><title>Claude Opus 5.5 (Low): 90.95% ChartInfo · 8.0s · $0.0304/img</title></circle>
+<text x="412.5" y="128.4" font-size="10" text-anchor="start" fill="#334155">Opus 5.5 (low)</text>
+<circle cx="561.2" cy="162.4" r="4.5" fill="#64748b" opacity="0.85"><title>Kimi K3.1 Pro (Maximum): 87.70% ChartInfo · 872.4s · $0.2716/img</title></circle>
+<circle cx="510.3" cy="170.1" r="4.5" fill="#64748b" opacity="0.85"><title>Kimi K3.1 Pro (High): 87.04% ChartInfo · 400.6s · $0.1329/img</title></circle>
+<circle cx="480.3" cy="170.8" r="4.5" fill="#64748b" opacity="0.85"><title>Qwen4-Max (Maximum): 86.98% ChartInfo · 376.9s · $0.0872/img</title></circle>
+<circle cx="440.3" cy="175.6" r="4.5" fill="#64748b" opacity="0.85"><title>Muse Spark Open (Maximum): 86.57% ChartInfo · 73.7s · $0.0497/img</title></circle>
+<circle cx="324.8" cy="176.0" r="4.5" fill="#64748b" opacity="0.85"><title>Muse Spark Open (Low): 86.54% ChartInfo · 15.6s · $0.0098/img</title></circle>
+<circle cx="447.3" cy="179.2" r="4.5" fill="#64748b" opacity="0.85"><title>Qwen4-Max (High): 86.27% ChartInfo · 241.0s · $0.0548/img</title></circle>
+<circle cx="354.2" cy="193.3" r="4.5" fill="#64748b" opacity="0.85"><title>Muse Spark Open (Medium): 85.06% ChartInfo · 22.8s · $0.0148/img</title></circle>
+<circle cx="451.9" cy="207.0" r="4.5" fill="#64748b" opacity="0.85"><title>Kimi K3.1 Pro (Low): 83.89% ChartInfo · 155.6s · $0.0585/img</title></circle>
+<circle cx="413.9" cy="211.3" r="4.5" fill="#64748b" opacity="0.85"><title>Qwen4-Max (Low): 83.52% ChartInfo · 161.9s · $0.0342/img</title></circle>
+<circle cx="340.7" cy="253.3" r="4.5" fill="#64748b" opacity="0.85"><title>DeepSeek V4.1 Flash-1017 (Maximum): 79.93% ChartInfo · 297.4s · $0.0122/img</title></circle>
+<circle cx="268.4" cy="266.7" r="4.5" fill="#64748b" opacity="0.85"><title>DeepSeek V4.1 Flash-1017 (Low): 78.78% ChartInfo · 109.7s · $0.0044/img</title></circle>
+<circle cx="295.5" cy="271.6" r="4.5" fill="#64748b" opacity="0.85"><title>DeepSeek V4.1 Flash-1017 (High): 78.36% ChartInfo · 153.7s · $0.0065/img</title></circle>
+<circle cx="344.4" cy="306.0" r="4.5" fill="#64748b" opacity="0.85"><title>Qwen3.8-27B (Maximum): 75.42% ChartInfo · 213.7s · $0.0129/img</title></circle>
+<circle cx="303.8" cy="309.4" r="4.5" fill="#64748b" opacity="0.85"><title>Qwen3.8-27B (Medium): 75.13% ChartInfo · 120.7s · $0.0073/img</title></circle>
+<circle cx="302.4" cy="325.1" r="4.5" fill="#64748b" opacity="0.85"><title>Qwen3.8-27B (Low): 73.79% ChartInfo · 112.5s · $0.0071/img</title></circle>
+<polygon points="468.5,243.0 474.0,253.0 463.0,253.0" fill="#0f4c81" opacity="0.65"><title>DeepChart 17/Nov: 80.34% ChartInfo · 88.15s · COGS $0.07382/img</title></polygon>
+<text x="476.5" y="252.5" font-size="10" fill="#0f4c81">17/Nov (80.3%)</text>
+<polygon points="244.4,153.0 249.9,163.0 238.9,163.0" fill="#0f4c81" opacity="0.65"><title>DeepChart 24/Nov: 88.04% ChartInfo · 7.81s · COGS $0.00316/img</title></polygon>
+<polygon points="237.8,62.8 243.3,72.8 232.3,72.8" fill="#0f4c81" opacity="0.65"><title>DeepChart 27/Nov: 95.75% ChartInfo · 6.06s · COGS $0.00288/img</title></polygon>
+<polygon points="109.5,56.5 115.0,66.5 104.0,66.5" fill="#0f4c81" opacity="0.65"><title>DeepChart 3/Dec: 96.29% ChartInfo · 3.45s · COGS $0.00047/img</title></polygon>
+<circle cx="94.9" cy="60.7" r="7.5" fill="#0f4c81" stroke="#ffffff" stroke-width="2"><title>DeepChart 9/Dec: 96.40% ChartInfo · 2.49s · COGS $0.00039/img · List $0.003/img</title></circle>
+<text x="105.9" y="64.7" font-size="11" font-weight="700" fill="#0f4c81">DeepChart 9/Dec (96.40%, COGS $0.00039)</text>
+<line x1="101.9" y1="60.7" x2="233.7" y2="60.7" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3,2" />
+<polygon points="240.7,53.7 247.7,60.7 240.7,67.7 233.7,60.7" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"><title>DeepChart 9/Dec public API list price: $0.003/img ($3/1,000) · 96.40% ChartInfo</title></polygon>
+<text x="250.7" y="78.7" font-size="11" font-weight="700" fill="#0284c7">API List Price ($0.003/img)</text>
+<rect x="460.7" y="124.6" width="10" height="10" rx="2" fill="#e11d48" stroke="#ffffff" stroke-width="1.5"><title>Reducto (r-1 + Advanced Chart Agent): 90.51% ChartInfo · 74.43% F1@5 · 219.50s · $0.0709/img (live 2026-12-18)</title></rect>
+<text x="473.7" y="144.6" font-size="10" font-weight="600" fill="#be123c">Reducto R-1 Chart (90.5%)</text>
+<rect x="415.4" y="211.2" width="10" height="10" rx="2" fill="#e11d48" stroke="#ffffff" stroke-width="1.5"><title>LlamaParse (Agentic Plus v2): 83.10% ChartInfo · 47.44% F1@5 · 21.86s · $0.0375/img (live 2026-12-17)</title></rect>
+<text x="428.4" y="208.2" font-size="10" font-weight="600" fill="#be123c">LlamaParse v2 (83.1%)</text>
+<rect x="321.4" y="226.4" width="10" height="10" rx="2" fill="#e11d48" stroke="#ffffff" stroke-width="1.5"><title>Extend 2.5 (Parse Performance + Adv. Chart): 81.80% ChartInfo · 44.49% F1@5 · 5.68s · $0.0100/img (live 2026-12-17)</title></rect>
+<text x="334.4" y="247.4" font-size="10" font-weight="600" fill="#be123c">Extend 2.5 (81.8%)</text>
+<rect x="596" y="236" width="134" height="102" rx="6" fill="#ffffff" stroke="#e2e8f0" opacity="0.95" />
+<circle cx="606" cy="247" r="4" fill="#0f4c81" />
+<text x="616" y="251" font-size="10" fill="#334155">DeepChart (CVIL)</text>
+<rect x="602" y="258" width="8" height="8" rx="1.5" fill="#e11d48" />
+<text x="616" y="266" font-size="10" fill="#334155">Doc Parsers (live)</text>
+<circle cx="606" cy="277" r="4" fill="#10b981" />
+<text x="616" y="281" font-size="10" fill="#334155">OpenAI</text>
+<circle cx="606" cy="292" r="4" fill="#d97706" />
+<text x="616" y="296" font-size="10" fill="#334155">Anthropic</text>
+<circle cx="606" cy="307" r="4" fill="#6366f1" />
+<text x="616" y="311" font-size="10" fill="#334155">Google</text>
+<circle cx="606" cy="322" r="4" fill="#94a3b8" />
+<text x="616" y="326" font-size="10" fill="#334155">Open-weight / Hosted</text>
+</svg></div>
+      <div><svg viewBox="0 0 760 400" role="img" aria-label="Accuracy vs. Mean Latency per Chart Image (Log Scale)" style="width:100%;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;display:block;">
+<text x="64" y="26" font-size="14" font-weight="700" fill="#0f172a">Accuracy vs. Mean Latency per Chart Image (Log Scale)</text>
+<text x="732" y="26" font-size="11" text-anchor="end" fill="#64748b">Top-left is better · of190 (n=190, 2026-12-18)</text>
+<rect x="64" y="42" width="253.8" height="76.0" fill="#eff6ff" opacity="0.65" />
+<line x1="64" y1="310.9" x2="732" y2="310.9" stroke="#e2e8f0" stroke-width="1" />
+<text x="56" y="314.9" font-size="11" text-anchor="end" fill="#475569">75%</text>
+<line x1="64" y1="252.5" x2="732" y2="252.5" stroke="#e2e8f0" stroke-width="1" />
+<text x="56" y="256.5" font-size="11" text-anchor="end" fill="#475569">80%</text>
+<line x1="64" y1="194.0" x2="732" y2="194.0" stroke="#e2e8f0" stroke-width="1" />
+<text x="56" y="198.0" font-size="11" text-anchor="end" fill="#475569">85%</text>
+<line x1="64" y1="135.5" x2="732" y2="135.5" stroke="#e2e8f0" stroke-width="1" />
+<text x="56" y="139.5" font-size="11" text-anchor="end" fill="#475569">90%</text>
+<line x1="64" y1="77.1" x2="732" y2="77.1" stroke="#e2e8f0" stroke-width="1" />
+<text x="56" y="81.1" font-size="11" text-anchor="end" fill="#475569">95%</text>
+<line x1="115.7" y1="42" x2="115.7" y2="346" stroke="#f1f5f9" stroke-width="1" />
+<text x="115.7" y="364" font-size="11" text-anchor="middle" fill="#475569">2.5s</text>
+<line x1="256.1" y1="42" x2="256.1" y2="346" stroke="#f1f5f9" stroke-width="1" />
+<text x="256.1" y="364" font-size="11" text-anchor="middle" fill="#475569">10s</text>
+<line x1="367.3" y1="42" x2="367.3" y2="346" stroke="#f1f5f9" stroke-width="1" />
+<text x="367.3" y="364" font-size="11" text-anchor="middle" fill="#475569">30s</text>
+<line x1="489.2" y1="42" x2="489.2" y2="346" stroke="#f1f5f9" stroke-width="1" />
+<text x="489.2" y="364" font-size="11" text-anchor="middle" fill="#475569">100s</text>
+<line x1="600.4" y1="42" x2="600.4" y2="346" stroke="#f1f5f9" stroke-width="1" />
+<text x="600.4" y="364" font-size="11" text-anchor="middle" fill="#475569">300s</text>
+<line x1="722.3" y1="42" x2="722.3" y2="346" stroke="#f1f5f9" stroke-width="1" />
+<text x="722.3" y="364" font-size="11" text-anchor="middle" fill="#475569">1000s</text>
+<rect x="64" y="42" width="668" height="304" fill="none" stroke="#cbd5e1" stroke-width="1" />
+<text x="398.0" y="388" font-size="12" font-weight="600" text-anchor="middle" fill="#334155">Mean Latency in Seconds per Image (Log Scale)</text>
+<text x="18" y="194.0" font-size="12" font-weight="600" text-anchor="middle" fill="#334155" transform="rotate(-90 18 194.0)">ChartInfo Accuracy (%)</text>
+<polyline points="476.4,248.5 231.1,158.5 205.4,68.3 148.3,62.0 115.3,60.7" fill="none" stroke="#0f4c81" stroke-width="2" stroke-dasharray="5,3" opacity="0.7" />
+<circle cx="611.0" cy="69.0" r="4.5" fill="#10b981" opacity="0.85"><title>GPT 6.2 Astra (Maximum): 95.69% ChartInfo · 333.1s · $0.7930/img</title></circle>
+<text x="603.0" y="63.0" font-size="10" text-anchor="end" fill="#334155">GPT 6.2 Astra (max)</text>
+<circle cx="283.9" cy="70.1" r="4.5" fill="#d97706" opacity="0.85"><title>Claude Fable 5.2 (Low): 95.60% ChartInfo · 13.2s · $0.0901/img</title></circle>
+<text x="290.9" y="74.1" font-size="10" text-anchor="start" fill="#334155">Fable 5.2 (low)</text>
+<circle cx="563.2" cy="72.3" r="4.5" fill="#10b981" opacity="0.85"><title>GPT 6.2 Sol (Maximum): 95.41% ChartInfo · 207.6s · $0.1902/img</title></circle>
+<text x="570.2" y="84.3" font-size="10" text-anchor="start" fill="#334155">GPT 6.2 Sol (max)</text>
+<circle cx="295.4" cy="75.3" r="4.5" fill="#d97706" opacity="0.85"><title>Claude Fable 5.2 (Medium): 95.15% ChartInfo · 14.8s · $0.0992/img</title></circle>
+<circle cx="672.8" cy="77.2" r="4.5" fill="#6366f1" opacity="0.85"><title>Gemini 4 Neon (Maximum): 94.99% ChartInfo · 613.2s · $1.2456/img</title></circle>
+<text x="664.8" y="81.2" font-size="10" text-anchor="end" fill="#334155">4 Neon (max)</text>
+<circle cx="385.5" cy="81.2" r="4.5" fill="#10b981" opacity="0.85"><title>GPT 6.2 Astra (Medium): 94.65% ChartInfo · 35.9s · $0.1341/img</title></circle>
+<circle cx="640.7" cy="85.1" r="4.5" fill="#d97706" opacity="0.85"><title>Claude Fable 5.2 (Maximum): 94.31% ChartInfo · 446.4s · $2.0112/img</title></circle>
+<circle cx="464.0" cy="88.4" r="4.5" fill="#6366f1" opacity="0.85"><title>Gemini 4 Neon (Medium): 94.03% ChartInfo · 77.9s · $0.1454/img</title></circle>
+<circle cx="315.0" cy="88.7" r="4.5" fill="#d97706" opacity="0.85"><title>Claude Opus 5.5 (Medium): 94.01% ChartInfo · 17.9s · $0.0540/img</title></circle>
+<circle cx="381.8" cy="89.6" r="4.5" fill="#10b981" opacity="0.85"><title>GPT 6.2 Sol (Low): 93.93% ChartInfo · 34.6s · $0.0356/img</title></circle>
+<circle cx="372.9" cy="92.9" r="4.5" fill="#10b981" opacity="0.85"><title>GPT 6.2 Astra (Low): 93.65% ChartInfo · 31.7s · $0.1092/img</title></circle>
+<circle cx="417.2" cy="94.8" r="4.5" fill="#10b981" opacity="0.85"><title>GPT 6.2 Sol (Medium): 93.48% ChartInfo · 49.1s · $0.0486/img</title></circle>
+<circle cx="636.7" cy="96.8" r="4.5" fill="#d97706" opacity="0.85"><title>Claude Opus 5.5 (Maximum): 93.31% ChartInfo · 429.1s · $1.0212/img</title></circle>
+<circle cx="558.1" cy="100.9" r="4.5" fill="#6366f1" opacity="0.85"><title>Gemini 4 Carbon (Medium): 92.96% ChartInfo · 197.5s · $0.2306/img</title></circle>
+<circle cx="391.7" cy="103.7" r="4.5" fill="#6366f1" opacity="0.85"><title>Gemini 4 Neon (Low): 92.72% ChartInfo · 38.2s · $0.0735/img</title></circle>
+<circle cx="484.3" cy="110.2" r="4.5" fill="#6366f1" opacity="0.85"><title>Gemini 4 Carbon (Low): 92.17% ChartInfo · 95.3s · $0.0590/img</title></circle>
+<circle cx="688.6" cy="122.6" r="4.5" fill="#6366f1" opacity="0.85"><title>Gemini 4 Carbon (High): 91.11% ChartInfo · 716.6s · $0.9633/img</title></circle>
+<circle cx="234.0" cy="124.4" r="4.5" fill="#d97706" opacity="0.85"><title>Claude Opus 5.5 (Low): 90.95% ChartInfo · 8.0s · $0.0304/img</title></circle>
+<text x="241.0" y="128.4" font-size="10" text-anchor="start" fill="#334155">Opus 5.5 (low)</text>
+<circle cx="708.5" cy="162.4" r="4.5" fill="#64748b" opacity="0.85"><title>Kimi K3.1 Pro (Maximum): 87.70% ChartInfo · 872.4s · $0.2716/img</title></circle>
+<circle cx="629.7" cy="170.1" r="4.5" fill="#64748b" opacity="0.85"><title>Kimi K3.1 Pro (High): 87.04% ChartInfo · 400.6s · $0.1329/img</title></circle>
+<circle cx="623.6" cy="170.8" r="4.5" fill="#64748b" opacity="0.85"><title>Qwen4-Max (Maximum): 86.98% ChartInfo · 376.9s · $0.0872/img</title></circle>
+<circle cx="458.3" cy="175.6" r="4.5" fill="#64748b" opacity="0.85"><title>Muse Spark Open (Maximum): 86.57% ChartInfo · 73.7s · $0.0497/img</title></circle>
+<circle cx="300.8" cy="176.0" r="4.5" fill="#64748b" opacity="0.85"><title>Muse Spark Open (Low): 86.54% ChartInfo · 15.6s · $0.0098/img</title></circle>
+<circle cx="578.3" cy="179.2" r="4.5" fill="#64748b" opacity="0.85"><title>Qwen4-Max (High): 86.27% ChartInfo · 241.0s · $0.0548/img</title></circle>
+<circle cx="339.4" cy="193.3" r="4.5" fill="#64748b" opacity="0.85"><title>Muse Spark Open (Medium): 85.06% ChartInfo · 22.8s · $0.0148/img</title></circle>
+<circle cx="534.0" cy="207.0" r="4.5" fill="#64748b" opacity="0.85"><title>Kimi K3.1 Pro (Low): 83.89% ChartInfo · 155.6s · $0.0585/img</title></circle>
+<circle cx="538.0" cy="211.3" r="4.5" fill="#64748b" opacity="0.85"><title>Qwen4-Max (Low): 83.52% ChartInfo · 161.9s · $0.0342/img</title></circle>
+<circle cx="599.6" cy="253.3" r="4.5" fill="#64748b" opacity="0.85"><title>DeepSeek V4.1 Flash-1017 (Maximum): 79.93% ChartInfo · 297.4s · $0.0122/img</title></circle>
+<circle cx="498.6" cy="266.7" r="4.5" fill="#64748b" opacity="0.85"><title>DeepSeek V4.1 Flash-1017 (Low): 78.78% ChartInfo · 109.7s · $0.0044/img</title></circle>
+<circle cx="532.7" cy="271.6" r="4.5" fill="#64748b" opacity="0.85"><title>DeepSeek V4.1 Flash-1017 (High): 78.36% ChartInfo · 153.7s · $0.0065/img</title></circle>
+<circle cx="566.1" cy="306.0" r="4.5" fill="#64748b" opacity="0.85"><title>Qwen3.8-27B (Maximum): 75.42% ChartInfo · 213.7s · $0.0129/img</title></circle>
+<circle cx="508.3" cy="309.4" r="4.5" fill="#64748b" opacity="0.85"><title>Qwen3.8-27B (Medium): 75.13% ChartInfo · 120.7s · $0.0073/img</title></circle>
+<circle cx="501.1" cy="325.1" r="4.5" fill="#64748b" opacity="0.85"><title>Qwen3.8-27B (Low): 73.79% ChartInfo · 112.5s · $0.0071/img</title></circle>
+<polygon points="476.4,243.0 481.9,253.0 470.9,253.0" fill="#0f4c81" opacity="0.65"><title>DeepChart 17/Nov: 80.34% ChartInfo · 88.15s · COGS $0.07382/img</title></polygon>
+<text x="484.4" y="252.5" font-size="10" fill="#0f4c81">17/Nov (80.3%)</text>
+<polygon points="231.1,153.0 236.6,163.0 225.6,163.0" fill="#0f4c81" opacity="0.65"><title>DeepChart 24/Nov: 88.04% ChartInfo · 7.81s · COGS $0.00316/img</title></polygon>
+<polygon points="205.4,62.8 210.9,72.8 199.9,72.8" fill="#0f4c81" opacity="0.65"><title>DeepChart 27/Nov: 95.75% ChartInfo · 6.06s · COGS $0.00288/img</title></polygon>
+<polygon points="148.3,56.5 153.8,66.5 142.8,66.5" fill="#0f4c81" opacity="0.65"><title>DeepChart 3/Dec: 96.29% ChartInfo · 3.45s · COGS $0.00047/img</title></polygon>
+<circle cx="115.3" cy="60.7" r="7.5" fill="#0f4c81" stroke="#ffffff" stroke-width="2"><title>DeepChart 9/Dec: 96.40% ChartInfo · 2.49s · COGS $0.00039/img · List $0.003/img</title></circle>
+<text x="126.3" y="64.7" font-size="11" font-weight="700" fill="#0f4c81">DeepChart 9/Dec (96.40%, 2.49s)</text>
+<rect x="563.8" y="124.6" width="10" height="10" rx="2" fill="#e11d48" stroke="#ffffff" stroke-width="1.5"><title>Reducto (r-1 + Advanced Chart Agent): 90.51% ChartInfo · 74.43% F1@5 · 219.50s · $0.0709/img (live 2026-12-18)</title></rect>
+<text x="576.8" y="133.6" font-size="10" font-weight="600" fill="#be123c">Reducto R-1 Chart (90.5%)</text>
+<rect x="330.3" y="211.2" width="10" height="10" rx="2" fill="#e11d48" stroke="#ffffff" stroke-width="1.5"><title>LlamaParse (Agentic Plus v2): 83.10% ChartInfo · 47.44% F1@5 · 21.86s · $0.0375/img (live 2026-12-17)</title></rect>
+<text x="343.3" y="208.2" font-size="10" font-weight="600" fill="#be123c">LlamaParse v2 (83.1%)</text>
+<rect x="193.8" y="226.4" width="10" height="10" rx="2" fill="#e11d48" stroke="#ffffff" stroke-width="1.5"><title>Extend 2.5 (Parse Performance + Adv. Chart): 81.80% ChartInfo · 44.49% F1@5 · 5.68s · $0.0100/img (live 2026-12-17)</title></rect>
+<text x="206.8" y="247.4" font-size="10" font-weight="600" fill="#be123c">Extend 2.5 (81.8%)</text>
+<rect x="596" y="236" width="134" height="102" rx="6" fill="#ffffff" stroke="#e2e8f0" opacity="0.95" />
+<circle cx="606" cy="247" r="4" fill="#0f4c81" />
+<text x="616" y="251" font-size="10" fill="#334155">DeepChart (CVIL)</text>
+<rect x="602" y="258" width="8" height="8" rx="1.5" fill="#e11d48" />
+<text x="616" y="266" font-size="10" fill="#334155">Doc Parsers (live)</text>
+<circle cx="606" cy="277" r="4" fill="#10b981" />
+<text x="616" y="281" font-size="10" fill="#334155">OpenAI</text>
+<circle cx="606" cy="292" r="4" fill="#d97706" />
+<text x="616" y="296" font-size="10" fill="#334155">Anthropic</text>
+<circle cx="606" cy="307" r="4" fill="#6366f1" />
+<text x="616" y="311" font-size="10" fill="#334155">Google</text>
+<circle cx="606" cy="322" r="4" fill="#94a3b8" />
+<text x="616" y="326" font-size="10" fill="#334155">Open-weight / Hosted</text>
+</svg></div>
+    </div>
+
+    <h2>2. Document Parsers Head-to-Head on <code>of190</code> (Live API Runs, 2026-12-17..18)</h2>
+    <p>
+      On <strong>2026-12-17..18</strong>, we evaluated all four leading document-parser APIs with specialized chart extraction
+      live across all <strong>190 native PNGs</strong> of <code>of190</code> (CC BY 4.0). Every vendor's table and native chart JSON
+      output (including Reducto's dense <code>block.chart_data</code> S3 payloads and Pulse's <code>/charts</code> JSON) was parsed
+      with our audited, zero-GT-leakage open adapter — bringing Reducto, LlamaParse, and Extend to <code>190/190</code> valid with zero parser-induced penalties.
+    </p>
+    <table>
+      <thead>
+        <tr><th>System</th><th>Valid</th><th>ChartInfo</th><th>Median</th><th>F1 h=5</th><th>F1 h=10</th><th>Pen. NMAE</th><th>Latency</th><th>List Price / Img</th><th>Head-to-Head</th></tr>
+      </thead>
+      <tbody><tr class="highlight"><td><strong>DeepChart 9/Dec (7978a05)</strong></td><td>190/190</td><td><strong>96.40%</strong></td><td>99.28%</td><td><strong>94.68%</strong></td><td>97.46%</td><td>0.684%</td><td>2.49 s</td><td>$0.0030 list ($0.00039 COGS; $0 on failures)</td><td>—</td></tr><tr><td><strong>Reducto (r-1 + Advanced Chart Agent)</strong></td><td>190/190</td><td><strong>90.51%</strong></td><td>97.26%</td><td><strong>74.43%</strong></td><td>86.33%</td><td>2.334%</td><td>219.50 s</td><td>$0.01/pg + $0.06/chart ($0.0709 mean)</td><td>DeepChart 133–9 (48 ties)</td></tr><tr><td><strong>LlamaParse (Agentic Plus v2)</strong></td><td>190/190</td><td><strong>83.10%</strong></td><td>91.78%</td><td><strong>47.44%</strong></td><td>57.50%</td><td>16.219%</td><td>21.86 s</td><td>25 credits/page ($0.0375 list)</td><td>DeepChart 153–10 (27 ties)</td></tr><tr><td><strong>Extend 2.5 (Parse Performance + Adv. Chart)</strong></td><td>190/190</td><td><strong>81.80%</strong></td><td>92.21%</td><td><strong>44.49%</strong></td><td>58.00%</td><td>11.095%</td><td>5.68 s</td><td>1 credit/page ($0.0100 list)</td><td>DeepChart 166–7 (17 ties)</td></tr><tr><td><strong>Pulse (Ultra-2 + /charts)</strong></td><td>175/190</td><td><strong>38.88%</strong></td><td>24.66%</td><td><strong>24.16%</strong></td><td>27.84%</td><td>62.567%</td><td>13.62 s</td><td>2 credits/img: /parse + /charts ($0.0302 list)</td><td>DeepChart 174–1 (15 ties)</td></tr></tbody>
+    </table>
+    <p class="status-line">
+      <strong>Key takeaway:</strong> <strong>Reducto <code>r-1</code> + Advanced Chart Agent</strong> is the strongest document parser
+      (<code>90.51%</code> ChartInfo, <code>74.43%</code> F1@5, <code>2.334%</code> NMAE), far ahead of sparse-table VLM parsers
+      (LlamaParse <code>47.44%</code> F1@5, Extend <code>44.49%</code> F1@5) and Pulse (<code>24.16%</code> F1@5). Yet
+      <strong>DeepChart beats Reducto on every axis</strong>: <code>+5.89 pp</code> ChartInfo, <code>+20.25 pp</code> F1@5,
+      <strong>3.4× lower NMAE</strong>, <strong>88× faster</strong> (<code>2.49 s</code> vs <code>219.50 s</code> server duration),
+      and <strong>23.6× cheaper</strong> (<code>$0.003</code> vs <code>$0.0709</code>), winning <strong>133–9</strong> head-to-head.
+      Reproduce offline in 1 command: <code>chart-eval reproduce-parsers-of190 --assert-expected</code>.
+    </p>
+
+    <h2>3. ParseBench 2 (<code>pure_line_121</code> — 121 PDFs, 254 Line Charts, 9,625 Values)</h2>
+    <p>
+      Blind end-to-end zero-cache evaluation of <strong>DeepChart 9/Dec (<code>7978a05</code>)</strong> on pure-CPU GCP
+      <code>c4d-standard-16</code> (2026-12-13), compared apples-to-apples against all 9 published ParseBench 2 competitors
+      using unmodified upstream <code>chart_next.py</code> (<code>run-llama/ParseBench@0725051c</code>) on
+      <code>llamaindex/ParseBench-2@66b38304</code>.
+    </p>
+    <table>
+      <thead>
+        <tr><th>Rank</th><th>System</th><th>All 121</th><th>Single (71)</th><th>Single Unlab (63)</th><th>Multi-Line (50)</th><th>Median Latency</th><th>Cost / Page</th></tr>
+      </thead>
+      <tbody><tr><td>1</td><td>LlamaParse (Agentic Plus)</td><td><strong>92.45</strong></td><td>93.07</td><td>93.85</td><td>91.56</td><td>25.64 s</td><td>$0.0563/pg ($0.0375 list)</td></tr><tr class="highlight"><td>2</td><td>DeepChart 9/Dec (7978a05)</td><td><strong>88.23</strong></td><td>92.09</td><td>92.57</td><td>82.75</td><td>10.34 s</td><td>$0.0035 API ($0.003/chart list)</td></tr><tr><td>3</td><td>Reducto (agentic)</td><td><strong>84.43</strong></td><td>89.20</td><td>89.59</td><td>77.67</td><td>14.56 s</td><td>$0.0300/pg</td></tr><tr><td>4</td><td>Pulse (Ultra 2)</td><td><strong>81.16</strong></td><td>88.54</td><td>89.01</td><td>70.69</td><td>30.87 s</td><td>$0.0150/pg</td></tr><tr><td>5</td><td>Extend (Parse Light)</td><td><strong>80.61</strong></td><td>89.49</td><td>89.15</td><td>68.01</td><td>10.57 s</td><td>$0.0063/pg</td></tr><tr><td>6</td><td>Extend (Parse 2)</td><td><strong>79.37</strong></td><td>87.05</td><td>86.58</td><td>68.47</td><td>16.57 s</td><td>$0.0250/pg</td></tr><tr><td>7</td><td>LlamaParse (Agentic)</td><td><strong>69.78</strong></td><td>77.22</td><td>76.91</td><td>59.21</td><td>3.43 s</td><td>$0.0125/pg</td></tr><tr><td>8</td><td>Reducto (r-1)</td><td><strong>69.71</strong></td><td>75.44</td><td>76.39</td><td>61.57</td><td>2.15 s</td><td>$0.0100/pg</td></tr><tr><td>9</td><td>GPT-6.2 sol (medium)</td><td><strong>63.51</strong></td><td>70.83</td><td>72.68</td><td>53.13</td><td>18.33 s</td><td>$0.0188/pg</td></tr><tr><td>10</td><td>Claude Opus 5.5</td><td><strong>51.61</strong></td><td>61.21</td><td>62.44</td><td>37.98</td><td>12.05 s</td><td>$0.0451/pg</td></tr></tbody>
+    </table>
+    <p class="status-line">
+      <strong>Scope note:</strong> ParseBench 2's full <code>charts</code> split has 568 pages (1,025 charts including bars, pies, and stacked charts).
+      DeepChart is a dedicated 2D line-chart extractor; this table transparently evaluates all systems on the exact 121 pure-line pages.
+      Reproduce in 1 command: <code>chart-eval reproduce-pb2 --assert-expected</code>.
+    </p>
+
+    <h2>4. Scientific Styles <code>of190</code> — All 38 VLM &amp; DeepChart Configurations (CC BY 4.0)</h2>
+    <p>
+      190 scientific line-chart PNGs + calibrated ground-truth geometries released under <strong>CC BY 4.0</strong> in
+      <a href="https://github.com/cvil-ai/chart-eval-harness"><code>cvil-ai/chart-eval-harness</code></a>. Reproduce DeepChart's exact score offline in seconds:
+      <code>chart-eval reproduce-of190 --assert-expected</code>.
+    </p>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Configuration</th><th>ChartInfo</th><th>Median</th><th>F1 h=5</th><th>F1 h=10</th><th>Pen. NMAE</th><th>Latency</th><th>Price / Cost</th></tr>
+      </thead>
+      <tbody><tr class="highlight"><td>1</td><td>DeepChart 9/Dec</td><td><strong>96.40%</strong></td><td>99.28%</td><td>94.68%</td><td>97.46%</td><td>0.684%</td><td>2.49 s</td><td>$0.003 list ($0.00039 COGS)</td></tr>
+<tr><td>2</td><td>DeepChart 3/Dec</td><td><strong>96.29%</strong></td><td>99.07%</td><td>94.22%</td><td>97.36%</td><td>0.620%</td><td>3.45 s</td><td>$0.00047 (COGS)</td></tr>
+<tr><td>3</td><td>DeepChart 27/Nov</td><td><strong>95.75%</strong></td><td>98.37%</td><td>89.67%</td><td>93.29%</td><td>4.318%</td><td>6.06 s</td><td>$0.00288 (COGS)</td></tr>
+<tr><td>4</td><td>GPT 6.2 Astra (Maximum)</td><td><strong>95.69%</strong></td><td>99.38%</td><td>97.06%</td><td>98.99%</td><td>0.286%</td><td>333.09 s</td><td>$0.7930</td></tr>
+<tr><td>5</td><td>Claude Fable 5.2 (Low)</td><td><strong>95.60%</strong></td><td>98.88%</td><td>89.73%</td><td>95.47%</td><td>0.562%</td><td>13.16 s</td><td>$0.0901</td></tr>
+<tr><td>6</td><td>GPT 6.2 Sol (Maximum)</td><td><strong>95.41%</strong></td><td>99.37%</td><td>97.00%</td><td>98.89%</td><td>0.337%</td><td>207.63 s</td><td>$0.1902</td></tr>
+<tr><td>7</td><td>Claude Fable 5.2 (Medium)</td><td><strong>95.15%</strong></td><td>98.88%</td><td>89.55%</td><td>95.29%</td><td>0.555%</td><td>14.75 s</td><td>$0.0992</td></tr>
+<tr><td>8</td><td>Gemini 4 Neon (Maximum)</td><td><strong>94.99%</strong></td><td>98.56%</td><td>88.43%</td><td>95.22%</td><td>0.544%</td><td>613.22 s</td><td>$1.2456</td></tr>
+<tr><td>9</td><td>GPT 6.2 Astra (Medium)</td><td><strong>94.65%</strong></td><td>99.16%</td><td>93.70%</td><td>97.26%</td><td>0.618%</td><td>35.91 s</td><td>$0.1341</td></tr>
+<tr><td>10</td><td>Claude Fable 5.2 (Maximum)</td><td><strong>94.31%</strong></td><td>99.20%</td><td>93.12%</td><td>96.61%</td><td>1.412%</td><td>446.38 s</td><td>$2.0112</td></tr>
+<tr><td>11</td><td>Gemini 4 Neon (Medium)</td><td><strong>94.03%</strong></td><td>98.57%</td><td>88.55%</td><td>95.16%</td><td>0.574%</td><td>77.92 s</td><td>$0.1454</td></tr>
+<tr><td>12</td><td>Claude Opus 5.5 (Medium)</td><td><strong>94.01%</strong></td><td>98.33%</td><td>83.08%</td><td>91.59%</td><td>0.856%</td><td>17.90 s</td><td>$0.0540</td></tr>
+<tr><td>13</td><td>GPT 6.2 Sol (Low)</td><td><strong>93.93%</strong></td><td>98.86%</td><td>88.80%</td><td>93.59%</td><td>1.234%</td><td>34.61 s</td><td>$0.0356</td></tr>
+<tr><td>14</td><td>GPT 6.2 Astra (Low)</td><td><strong>93.65%</strong></td><td>99.07%</td><td>91.85%</td><td>96.19%</td><td>1.358%</td><td>31.71 s</td><td>$0.1092</td></tr>
+<tr><td>15</td><td>GPT 6.2 Sol (Medium)</td><td><strong>93.48%</strong></td><td>99.26%</td><td>94.53%</td><td>97.03%</td><td>1.505%</td><td>49.10 s</td><td>$0.0486</td></tr></tbody>
+    </table>
+    <details class="card">
+      <summary style="cursor:pointer;font-weight:600;">Show remaining 23 configurations (#16–#38)</summary>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Configuration</th><th>ChartInfo</th><th>Median</th><th>F1 h=5</th><th>F1 h=10</th><th>Pen. NMAE</th><th>Latency</th><th>Price / Cost</th></tr>
+        </thead>
+        <tbody><tr><td>16</td><td>Claude Opus 5.5 (Maximum)</td><td><strong>93.31%</strong></td><td>98.90%</td><td>88.04%</td><td>93.58%</td><td>2.589%</td><td>429.13 s</td><td>$1.0212</td></tr>
+<tr><td>17</td><td>Gemini 4 Carbon (Medium)</td><td><strong>92.96%</strong></td><td>98.29%</td><td>85.52%</td><td>93.58%</td><td>0.877%</td><td>197.48 s</td><td>$0.2306</td></tr>
+<tr><td>18</td><td>Gemini 4 Neon (Low)</td><td><strong>92.72%</strong></td><td>98.57%</td><td>86.85%</td><td>94.35%</td><td>0.616%</td><td>38.17 s</td><td>$0.0735</td></tr>
+<tr><td>19</td><td>Gemini 4 Carbon (Low)</td><td><strong>92.17%</strong></td><td>98.06%</td><td>82.33%</td><td>90.65%</td><td>1.088%</td><td>95.28 s</td><td>$0.0590</td></tr>
+<tr><td>20</td><td>Gemini 4 Carbon (High)</td><td><strong>91.11%</strong></td><td>97.66%</td><td>78.87%</td><td>88.73%</td><td>2.037%</td><td>716.64 s</td><td>$0.9633+</td></tr>
+<tr><td>21</td><td>Claude Opus 5.5 (Low)</td><td><strong>90.95%</strong></td><td>97.69%</td><td>71.38%</td><td>82.12%</td><td>3.595%</td><td>8.04 s</td><td>$0.0304</td></tr>
+<tr><td>22</td><td>DeepChart 24/Nov</td><td><strong>88.04%</strong></td><td>96.31%</td><td>65.46%</td><td>76.00%</td><td>10.927%</td><td>7.81 s</td><td>$0.00316 (COGS)</td></tr>
+<tr><td>23</td><td>Kimi K3.1 Pro (Maximum)</td><td><strong>87.70%</strong></td><td>96.20%</td><td>66.90%</td><td>79.07%</td><td>4.922%</td><td>872.36 s</td><td>$0.2716</td></tr>
+<tr><td>24</td><td>Kimi K3.1 Pro (High)</td><td><strong>87.04%</strong></td><td>95.27%</td><td>61.87%</td><td>74.93%</td><td>5.574%</td><td>400.58 s</td><td>$0.1329</td></tr>
+<tr><td>25</td><td>Qwen4-Max (Maximum)</td><td><strong>86.98%</strong></td><td>94.34%</td><td>59.15%</td><td>72.77%</td><td>5.403%</td><td>376.92 s</td><td>$0.0872</td></tr>
+<tr><td>26</td><td>Muse Spark Open (Maximum)</td><td><strong>86.57%</strong></td><td>94.47%</td><td>54.06%</td><td>69.27%</td><td>4.924%</td><td>73.70 s</td><td>$0.0497</td></tr>
+<tr><td>27</td><td>Muse Spark Open (Low)</td><td><strong>86.54%</strong></td><td>94.33%</td><td>54.33%</td><td>69.60%</td><td>3.948%</td><td>15.55 s</td><td>$0.0098</td></tr>
+<tr><td>28</td><td>Qwen4-Max (High)</td><td><strong>86.27%</strong></td><td>94.63%</td><td>56.41%</td><td>71.52%</td><td>4.849%</td><td>240.99 s</td><td>$0.0548</td></tr>
+<tr><td>29</td><td>Muse Spark Open (Medium)</td><td><strong>85.06%</strong></td><td>93.60%</td><td>54.05%</td><td>68.81%</td><td>5.761%</td><td>22.76 s</td><td>$0.0148</td></tr>
+<tr><td>30</td><td>Kimi K3.1 Pro (Low)</td><td><strong>83.89%</strong></td><td>93.03%</td><td>52.74%</td><td>66.79%</td><td>6.899%</td><td>155.57 s</td><td>$0.0585</td></tr>
+<tr><td>31</td><td>Qwen4-Max (Low)</td><td><strong>83.52%</strong></td><td>92.75%</td><td>53.76%</td><td>68.43%</td><td>5.523%</td><td>161.89 s</td><td>$0.0342</td></tr>
+<tr><td>32</td><td>DeepChart 17/Nov</td><td><strong>80.34%</strong></td><td>93.40%</td><td>51.80%</td><td>61.95%</td><td>21.087%</td><td>88.15 s</td><td>$0.07382 (COGS)</td></tr>
+<tr><td>33</td><td>DeepSeek V4.1 Flash-1017 (Maximum)</td><td><strong>79.93%</strong></td><td>87.57%</td><td>37.61%</td><td>52.16%</td><td>7.877%</td><td>297.38 s</td><td>$0.0122</td></tr>
+<tr><td>34</td><td>DeepSeek V4.1 Flash-1017 (Low)</td><td><strong>78.78%</strong></td><td>86.95%</td><td>34.94%</td><td>49.52%</td><td>9.961%</td><td>109.69 s</td><td>$0.0044</td></tr>
+<tr><td>35</td><td>DeepSeek V4.1 Flash-1017 (High)</td><td><strong>78.36%</strong></td><td>86.28%</td><td>34.60%</td><td>49.40%</td><td>10.029%</td><td>153.71 s</td><td>$0.0065</td></tr>
+<tr><td>36</td><td>Qwen3.8-27B (Maximum)</td><td><strong>75.42%</strong></td><td>84.39%</td><td>29.30%</td><td>43.24%</td><td>11.070%</td><td>213.68 s</td><td>$0.0129</td></tr>
+<tr><td>37</td><td>Qwen3.8-27B (Medium)</td><td><strong>75.13%</strong></td><td>84.43%</td><td>30.90%</td><td>44.86%</td><td>12.469%</td><td>120.70 s</td><td>$0.0073</td></tr>
+<tr><td>38</td><td>Qwen3.8-27B (Low)</td><td><strong>73.79%</strong></td><td>83.27%</td><td>30.64%</td><td>44.81%</td><td>12.550%</td><td>112.46 s</td><td>$0.0071</td></tr></tbody>
+      </table>
+    </details>
+
+    <h2>5. Multi-Suite Holdout Validation (<code>7978a05</code>, Pure-CPU <code>c4d-standard-16</code>)</h2>
+    <p>To prevent overfitting to any single dataset, DeepChart 9/Dec is validated across 4,000+ held-out scientific, financial, healthcare, and publication charts:</p>
+    <table>
+      <thead>
+        <tr><th>Suite</th><th>Images / PDFs</th><th>Primary Metric</th><th>F1 h=5 / h=10</th><th>Mean Latency</th><th>Measured COGS</th></tr>
+      </thead>
+      <tbody>
+        <tr class="highlight"><td><code>of190</code> (public CC BY 4.0)</td><td>190 PNGs (0 failures)</td><td><strong>96.40%</strong> ChartInfo (med 99.28%)</td><td>94.68% / 97.46%</td><td>2.49 s/img</td><td>$0.000386/img</td></tr>
+        <tr><td><code>official_2000</code> (<code>science-styles-v1</code>)</td><td>2,000 PNGs (0 failures)</td><td><strong>95.12%</strong> ChartInfo (n=1,912 func.)</td><td>91.36% / 94.63%</td><td>2.49 s/img</td><td>$0.000369/img</td></tr>
+        <tr><td><code>fresh128</code> (unseen scientific)</td><td>128 PNGs (0 failures)</td><td><strong>99.75%</strong> ChartInfo (med 99.93%)</td><td>98.00% / 99.03%</td><td>2.40 s/img</td><td>$0.000372/img</td></tr>
+        <tr><td><code>health-finance blind100</code></td><td>100 PNGs (0 failures)</td><td><strong>94.07%</strong> HF-Sim (Health 96.35%, Fin 91.78%)</td><td>Curve-only 94.00%</td><td>2.96 s/img</td><td>$0.000343/img</td></tr>
+        <tr><td><code>ICDAR ICPR 2022 test280</code> (blind)</td><td>280 PNGs (279 valid)</td><td><strong>82.84%</strong> ChartInfo b1 (TEST-240: 83.25%)</td><td>63.12% / 74.20%</td><td>1.83 s/img</td><td>$0.000263/img</td></tr>
+        <tr><td><code>ParseBench 2 pure_line_121</code> (blind)</td><td>121 PDFs (256 charts)</td><td><strong>88.23</strong> (#2 · single-line 92.09)</td><td>—</td><td>10.34 s/pg med</td><td>$0.00349/pg</td></tr>
+      </tbody>
+    </table>
+
+    <h2>6. Where DeepChart Loses (Honest Limitations)</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Non-line chart types &amp; full-document OCR:</strong> DeepChart focuses strictly on 2D line plots. For bar/pie/stacked charts, prose, or forms, use a general document parser alongside DeepChart.</li>
+        <li><strong>Dense multi-panel &amp; inline-labeled PDFs on ParseBench 2:</strong> <strong>LlamaParse Agentic Plus</strong> leads DeepChart overall on <code>pure_line_121</code> (<code>92.45</code> vs <code>88.23</code>), particularly on <code>multi_line_50</code> (<code>91.56</code> vs <code>82.75</code>) and inline-labeled curves (<code>line_lab</code>: <code>73.47</code>) — at ~8×–16× higher per-page cost and 2.5× higher median latency.</li>
+        <li><strong>Individual <code>of190</code> charts where document parsers beat DeepChart:</strong> Reducto (<code>r-1</code> + Advanced Chart Agent) beat DeepChart on <code>9/190</code> charts (largest margin: <code>style--audit-reactive-transport-front--r015--a</code>, <code>95.5%</code> vs <code>84.5%</code>), LlamaParse Agentic Plus v2 on <code>10/190</code> (<code>style--mat-integral-01--r009--a</code>: <code>75.0%</code> vs <code>54.2%</code>), Extend 2.5 on <code>7/190</code> (<code>style--mat-approx-02--r003--a</code>: <code>88.9%</code> vs <code>82.3%</code>), and Pulse on <code>1/190</code> (<code>style--phy-frequency-02--r004--b</code>: <code>94.1%</code> vs <code>93.3%</code>). All per-chart outputs are archived in the open harness.</li>
+        <li><strong>High-frequency oscillations on <code>of190</code>:</strong> Our worst 5 charts are rapid damped chirp-ringdown sinusoids (<code>50.2%–61.8%</code> ChartInfo) and tightly overlapping crossings (<code>64.5%</code>), all inspectable inside the public <code>of190</code> corpus.</li>
+        <li><strong>Maximum-effort F1@5 / NMAE ceiling:</strong> <code>GPT 6.2 Astra max</code> (<code>97.06%</code> F1@5, <code>0.286%</code> NMAE) and <code>GPT 6.2 Sol max</code> (<code>97.00%</code> F1@5, <code>0.337%</code> NMAE) outperform DeepChart (<code>94.68%</code> F1@5, <code>0.684%</code> NMAE) when <code>208–333 s/image</code> latency and <code>$0.19–$0.79/image</code> spend are acceptable.</li>
+      </ul>
+    </div>
+
+    <h2>7. Reproduce Locally or Audit Live</h2>
+    <pre><code>git clone https://github.com/cvil-ai/chart-eval-harness.git
+cd chart-eval-harness &amp;&amp; pip install -e .
+
+# Verify exact 96.40% ChartInfo on of190 (CC BY 4.0), live document parsers, &amp; 88.23 (#2) on ParseBench 2
+chart-eval reproduce-of190 --assert-expected
+chart-eval reproduce-parsers-of190 --assert-expected
+chart-eval reproduce-pb2 --assert-expected
+
+# Audit live against https://api.cvil.ai (keyless: 20 charts/day)
+chart-eval run-live-of190 --limit 5 --out live_sample.json</code></pre>
+    
+  </main>
+  <footer>
+    <div class="wrap foot-grid">
+      <div><strong>Cambridge Visual Intelligence Labs (cvil.ai)</strong> · DeepChart v1 (`deepchart-2026-12-09`)</div>
+      <div>
+        <a href="/llms.txt">llms.txt</a> ·
+        <a href="/auth.md">auth.md</a> ·
+        <a href="/pricing.json">pricing.json</a> ·
+        <a href="/.well-known/agent-skills/index.json">agent-skills</a> ·
+        <a href="https://api.cvil.ai/openapi.json">OpenAPI</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

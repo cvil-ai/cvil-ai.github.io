@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pricing — $0.003 per Chart Image | DeepChart by CVIL</title>
+  <meta name="description" content="Transparent per-image pricing for DeepChart by CVIL: 20/day keyless, 1,000/month free, $0.003 per chart image ($3/1,000), and zero charge on failures." />
+  <link rel="canonical" href="https://cvil.ai/pricing" />
+  <link rel="alternate" type="text/markdown" href="https://cvil.ai/pricing.md" />
+  <style>
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #0f4c81;
+  --accent-soft: #eff6ff;
+  --code-bg: #0f172a;
+  --code-ink: #e2e8f0;
+  --ok: #047857;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.nav {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 60px; gap: 16px; flex-wrap: wrap;
+}
+.brand { font-weight: 800; font-size: 1.05rem; color: var(--ink); letter-spacing: -0.02em; }
+.brand span { color: var(--accent); }
+.nav-links { display: flex; gap: 18px; font-size: 0.92rem; flex-wrap: wrap; }
+main { padding: 40px 0 72px; }
+.badge {
+  display: inline-block; font-size: 0.78rem; font-weight: 600;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); margin-bottom: 14px;
+}
+h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 14px; }
+h2 { font-size: 1.45rem; letter-spacing: -0.02em; margin: 36px 0 12px; }
+h3 { font-size: 1.08rem; margin: 20px 0 8px; }
+p.lead { font-size: 1.12rem; color: var(--muted); max-width: 740px; margin: 0 0 24px; }
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px; margin: 24px 0 32px;
+}
+.stat {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 18px;
+}
+.stat strong { display: block; font-size: 1.5rem; letter-spacing: -0.02em; }
+.stat span { font-size: 0.85rem; color: var(--muted); }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 22px; margin: 20px 0;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+pre {
+  background: var(--code-bg); color: var(--code-ink);
+  padding: 16px 18px; border-radius: 10px; overflow-x: auto;
+  font-size: 0.86rem; line-height: 1.5; margin: 10px 0 16px;
+}
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9em; }
+p code, li code, td code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92rem; background: var(--surface); }
+th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+th { background: #f8fafc; font-weight: 600; }
+tr.highlight td { background: var(--accent-soft); font-weight: 600; }
+.btn {
+  display: inline-block; padding: 10px 16px; border-radius: 8px;
+  font-weight: 600; font-size: 0.92rem; border: 1px solid var(--accent);
+  background: var(--accent); color: #fff; cursor: pointer;
+}
+.btn.secondary { background: var(--surface); color: var(--accent); }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+.dropzone {
+  border: 2px dashed #94a3b8; border-radius: 12px; padding: 28px;
+  text-align: center; background: #f8fafc; transition: border-color .15s;
+}
+.dropzone.drag { border-color: var(--accent); background: var(--accent-soft); }
+.tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.tab-btn {
+  padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--surface); cursor: pointer; font-size: 0.85rem; font-weight: 600;
+}
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.status-line { font-size: 0.88rem; color: var(--muted); margin-top: 10px; }
+.status-line.ok { color: var(--ok); font-weight: 600; }
+.status-line.err { color: #b91c1c; font-weight: 600; }
+footer {
+  border-top: 1px solid var(--border); background: var(--surface);
+  padding: 28px 0; font-size: 0.86rem; color: var(--muted);
+}
+footer .foot-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+</style>
+  
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">CVIL <span>DeepChart</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/deepchart">DeepChart API</a>
+        <a href="/benchmarks">Benchmarks</a>
+        <a href="/versus">Compare</a>
+        <a href="/tools">Free Tools</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="https://github.com/cvil-ai">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    
+    <span class="badge">Transparent Per-Image Pricing · Machine-readable at /pricing.json</span>
+    <h1>$0.003 per chart image. $0 when extraction fails.</h1>
+    <p class="lead">
+      Every document parser bills you per page — even for pages without charts — or adds $0.06/chart on top.
+      DeepChart prices the exact unit you care about: <strong>one extracted chart image</strong>.
+    </p>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Keyless (No Signup)</h3>
+        <p><strong>$0</strong> · 20 chart images / day per IP (3 req/min)</p>
+        <p>Works across REST, MCP, Python SDK, TypeScript SDK, CLI, and <code>/tools/*</code> with zero setup.</p>
+      </div>
+      <div class="card">
+        <h3>Free Developer Tier</h3>
+        <p><strong>$0 / month</strong> · 1,000 chart images / month</p>
+        <p>No credit card or sales call. Instant HTTP registration via <code>POST https://api.cvil.ai/v1/auth/register</code> (<a href="/auth.md">auth.md</a>).</p>
+      </div>
+      <div class="card">
+        <h3>Pay-As-You-Go</h3>
+        <p><strong>$0.003 / image</strong> ($3.00 per 1,000 charts)</p>
+        <p>Volume discounts starting at 100k charts/month. Zero charge on failed extractions or images without charts.</p>
+      </div>
+    </div>
+
+    <h2>How DeepChart compares (list prices, December 2026)</h2>
+    <table>
+      <thead>
+        <tr><th>Vendor</th><th>Billing Unit</th><th>Price / Chart</th><th>Per 1,000 Charts</th><th>Latency</th><th>Chart Accuracy</th></tr>
+      </thead>
+      <tbody>
+        <tr class="highlight"><td>DeepChart by CVIL</td><td>Per chart image</td><td><strong>$0.003</strong></td><td><strong>$3.00</strong></td><td><strong>2.49 s/img</strong></td><td><strong>96.40% CI · #2 PB2</strong></td></tr>
+        <tr><td>Extend Parse Light</td><td>Per page</td><td>$0.002/page (obs. $0.0063)</td><td>$2.00–$6.30 (pages)</td><td>2.5–10.6 s/page</td><td>85.35 PB2 (80.61 line)</td></tr>
+        <tr><td>Pulse Ultra 2</td><td>Chart + page</td><td>$0.015 + page (~$0.02+)</td><td>$15–$25+</td><td>30.9 s/page</td><td>86.80 PB2 (81.16 line)</td></tr>
+        <tr><td>LlamaParse Agentic Plus</td><td>Per page</td><td>$0.0375/page</td><td>$28–$37.50</td><td>25.6 s/page</td><td>92.58 PB2</td></tr>
+        <tr><td>Webcite</td><td>Per page</td><td>$0.051/page</td><td>$51.00</td><td>27.5 s/page</td><td>93.05 PB2 (self-measured)</td></tr>
+        <tr><td>Reducto r-1 + Chart Agent</td><td>Chart + page</td><td>$0.070 ($0.06 + $0.01)</td><td>$70.00</td><td>14.6 s/page</td><td>89.07 PB2 (84.43 line)</td></tr>
+        <tr><td>graph2table</td><td>Per conversion</td><td>$0.50–$0.79</td><td>$500–$790</td><td>"in seconds"</td><td>77.7 AP@slight (ChartX)</td></tr>
+        <tr><td>GPT-6.2 Astra max (VLM)</td><td>Tokens / image</td><td>$0.79–$0.99</td><td>$790–$990</td><td>333–491 s/img</td><td>95.69% (of190)</td></tr>
+      </tbody>
+    </table>
+    <p>Machine-readable manifest: <a href="/pricing.json">https://cvil.ai/pricing.json</a></p>
+    
+  </main>
+  <footer>
+    <div class="wrap foot-grid">
+      <div><strong>Cambridge Visual Intelligence Labs (cvil.ai)</strong> · DeepChart v1 (`deepchart-2026-12-09`)</div>
+      <div>
+        <a href="/llms.txt">llms.txt</a> ·
+        <a href="/auth.md">auth.md</a> ·
+        <a href="/pricing.json">pricing.json</a> ·
+        <a href="/.well-known/agent-skills/index.json">agent-skills</a> ·
+        <a href="https://api.cvil.ai/openapi.json">OpenAPI</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

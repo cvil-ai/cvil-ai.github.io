@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "organization": "cvil.ai",
+  "product": "DeepChart",
+  "model_version": "deepchart-2026-12-09",
+  "engine_commit": "7978a05",
+  "api_version": "0.2.0",
+  "billing_unit": "chart_image",
+  "currency": "USD",
+  "unit_price_usd": 0.003,
+  "price_per_1000_images_usd": 3.0,
+  "zero_charge_policy": "Failed extractions and images with no detected chart are never billed (billed_images = 0).",
+  "tiers": [
+    {
+      "id": "keyless",
+      "name": "Keyless (No Signup)",
+      "price_usd": 0.0,
+      "quota": {
+        "images_per_day_per_ip": 20,
+        "requests_per_minute_per_ip": 3
+      },
+      "surfaces": [
+        "rest_api",
+        "mcp",
+        "python_sdk",
+        "typescript_sdk",
+        "cli",
+        "tool_pages"
+      ],
+      "credit_card_required": false
+    },
+    {
+      "id": "free",
+      "name": "Developer Free Tier",
+      "price_usd": 0.0,
+      "quota": {
+        "images_per_month": 1000
+      },
+      "signup_endpoint": "https://api.cvil.ai/v1/auth/register",
+      "auth_md": "https://cvil.ai/auth.md",
+      "credit_card_required": false
+    },
+    {
+      "id": "payg",
+      "name": "Pay-As-You-Go",
+      "unit_price_usd": 0.003,
+      "price_per_1000_images_usd": 3.0,
+      "volume_discounts_from_images_per_month": 100000,
+      "zero_charge_on_failure": true
+    }
+  ],
+  "benchmarks": {
+    "cvil_of190_chartinfo_pct": 96.4,
+    "cvil_official_2000_chartinfo_pct": 95.12,
+    "health_finance_blind100_pct": 94.07,
+    "parsebench2_pure_line_rank": 2,
+    "parsebench2_pure_line_global": 88.23,
+    "parsebench2_single_line": 92.09,
+    "median_latency_seconds_c4d": 2.49
+  },
+  "endpoints": {
+    "extract": "https://api.cvil.ai/v1/extract",
+    "extract_pdf": "https://api.cvil.ai/v1/extract/pdf",
+    "mcp_remote": "https://mcp.cvil.ai/mcp",
+    "openapi": "https://api.cvil.ai/openapi.json",
+    "llms_txt": "https://cvil.ai/llms.txt"
+  },
+  "pdf_policy": {
+    "billing_unit": "extracted_chart",
+    "unit_price_usd": 0.003,
+    "max_pages_per_request_keyless": 5,
+    "max_pages_per_request_authenticated": 10,
+    "zero_charge_on_chartless_pages": true
+  }
+}

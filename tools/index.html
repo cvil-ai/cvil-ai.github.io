@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Chart Extraction Tools &amp; Keyless APIs | DeepChart by CVIL</title>
+  <meta name="description" content="Free keyless chart-to-CSV, figure-to-JSON, plot-image-to-data, scientific-figure-to-table, and line-chart-digitizer tools powered by DeepChart." />
+  <link rel="canonical" href="https://cvil.ai/tools" />
+  <link rel="alternate" type="text/markdown" href="https://cvil.ai/tools.md" />
+  <style>
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #0f4c81;
+  --accent-soft: #eff6ff;
+  --code-bg: #0f172a;
+  --code-ink: #e2e8f0;
+  --ok: #047857;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.nav {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 60px; gap: 16px; flex-wrap: wrap;
+}
+.brand { font-weight: 800; font-size: 1.05rem; color: var(--ink); letter-spacing: -0.02em; }
+.brand span { color: var(--accent); }
+.nav-links { display: flex; gap: 18px; font-size: 0.92rem; flex-wrap: wrap; }
+main { padding: 40px 0 72px; }
+.badge {
+  display: inline-block; font-size: 0.78rem; font-weight: 600;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); margin-bottom: 14px;
+}
+h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 14px; }
+h2 { font-size: 1.45rem; letter-spacing: -0.02em; margin: 36px 0 12px; }
+h3 { font-size: 1.08rem; margin: 20px 0 8px; }
+p.lead { font-size: 1.12rem; color: var(--muted); max-width: 740px; margin: 0 0 24px; }
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px; margin: 24px 0 32px;
+}
+.stat {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 18px;
+}
+.stat strong { display: block; font-size: 1.5rem; letter-spacing: -0.02em; }
+.stat span { font-size: 0.85rem; color: var(--muted); }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 22px; margin: 20px 0;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+pre {
+  background: var(--code-bg); color: var(--code-ink);
+  padding: 16px 18px; border-radius: 10px; overflow-x: auto;
+  font-size: 0.86rem; line-height: 1.5; margin: 10px 0 16px;
+}
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9em; }
+p code, li code, td code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92rem; background: var(--surface); }
+th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+th { background: #f8fafc; font-weight: 600; }
+tr.highlight td { background: var(--accent-soft); font-weight: 600; }
+.btn {
+  display: inline-block; padding: 10px 16px; border-radius: 8px;
+  font-weight: 600; font-size: 0.92rem; border: 1px solid var(--accent);
+  background: var(--accent); color: #fff; cursor: pointer;
+}
+.btn.secondary { background: var(--surface); color: var(--accent); }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+.dropzone {
+  border: 2px dashed #94a3b8; border-radius: 12px; padding: 28px;
+  text-align: center; background: #f8fafc; transition: border-color .15s;
+}
+.dropzone.drag { border-color: var(--accent); background: var(--accent-soft); }
+.tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.tab-btn {
+  padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--surface); cursor: pointer; font-size: 0.85rem; font-weight: 600;
+}
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.status-line { font-size: 0.88rem; color: var(--muted); margin-top: 10px; }
+.status-line.ok { color: var(--ok); font-weight: 600; }
+.status-line.err { color: #b91c1c; font-weight: 600; }
+footer {
+  border-top: 1px solid var(--border); background: var(--surface);
+  padding: 28px 0; font-size: 0.86rem; color: var(--muted);
+}
+footer .foot-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+</style>
+  
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">CVIL <span>DeepChart</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/deepchart">DeepChart API</a>
+        <a href="/benchmarks">Benchmarks</a>
+        <a href="/versus">Compare</a>
+        <a href="/tools">Free Tools</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="https://github.com/cvil-ai">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    
+    <span class="badge">Keyless Single-Purpose Tools · 20 Free Charts/Day</span>
+    <h1>Free Chart Extraction Tools &amp; Keyless Endpoints</h1>
+    <p class="lead">
+      Every tool below works immediately without an API key — either directly in the browser or programmatically via HTTP POST, MCP, Python, or TypeScript.
+    </p>
+    <div class="grid-2"><div class="card"><h3><a href="/tools/chart-to-csv">Chart Image to CSV</a></h3><p>Convert any PNG, JPEG, or WebP line chart into clean RFC-4180 CSV in ~2.5 seconds — no API key required for your first 20 charts/day.</p><p><code>POST https://api.cvil.ai/v1/tools/chart-to-csv</code></p></div><div class="card"><h3><a href="/tools/figure-to-json">Figure Image to Structured JSON</a></h3><p>Extract calibrated (x, y) series, axis scales, units, and pixel-stroke provenance JSON from any figure image — works keyless before signup.</p><p><code>POST https://api.cvil.ai/v1/tools/figure-to-json</code></p></div><div class="card"><h3><a href="/tools/plot-image-to-data">Plot Image to Numeric Data</a></h3><p>Recover exact (x, y) coordinates from static plot images automatically — 17× cheaper than document parsers and 160× cheaper than legacy chart APIs.</p><p><code>POST https://api.cvil.ai/v1/tools/plot-image-to-data</code></p></div><div class="card"><h3><a href="/tools/scientific-figure-to-table">Scientific Figure to Table</a></h3><p>Extract publication-ready Markdown, CSV, and JSON tables from scientific papers and preprints — 96.40% ChartInfo accuracy (#1 of 38 configurations).</p><p><code>POST https://api.cvil.ai/v1/tools/scientific-figure-to-table</code></p></div><div class="card"><h3><a href="/tools/line-chart-digitizer">Automated Line Chart Digitizer</a></h3><p>Stop clicking axis ticks by hand. DeepChart calibrates axes and traces multi-series line curves automatically via API, MCP, CLI, or drag-and-drop.</p><p><code>POST https://api.cvil.ai/v1/tools/line-chart-digitizer</code></p></div><div class="card"><h3><a href="/tools/pdf-chart-extractor">Extract Charts from PDF Reports</a></h3><p>Automatically detect every line chart panel across PDF pages and extract calibrated Markdown tables, CSV, and JSON — billed only per extracted chart ($0 on text-only pages).</p><p><code>POST https://api.cvil.ai/v1/tools/pdf-chart-extractor</code></p></div></div>
+    
+  </main>
+  <footer>
+    <div class="wrap foot-grid">
+      <div><strong>Cambridge Visual Intelligence Labs (cvil.ai)</strong> · DeepChart v1 (`deepchart-2026-12-09`)</div>
+      <div>
+        <a href="/llms.txt">llms.txt</a> ·
+        <a href="/auth.md">auth.md</a> ·
+        <a href="/pricing.json">pricing.json</a> ·
+        <a href="/.well-known/agent-skills/index.json">agent-skills</a> ·
+        <a href="https://api.cvil.ai/openapi.json">OpenAPI</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

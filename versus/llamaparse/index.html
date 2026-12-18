@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DeepChart vs LlamaParse for Chart Extraction | DeepChart by CVIL</title>
+  <meta name="description" content="On standalone scientific line charts (of190 live run, 2026-12-17), DeepChart 9/Dec beats LlamaParse Agentic Plus v2 by +13.30 pp ChartInfo (96.40% vs 83.10%), +" />
+  <link rel="canonical" href="https://cvil.ai/versus/llamaparse" />
+  <link rel="alternate" type="text/markdown" href="https://cvil.ai/versus/llamaparse.md" />
+  <style>
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #0f4c81;
+  --accent-soft: #eff6ff;
+  --code-bg: #0f172a;
+  --code-ink: #e2e8f0;
+  --ok: #047857;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.nav {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 60px; gap: 16px; flex-wrap: wrap;
+}
+.brand { font-weight: 800; font-size: 1.05rem; color: var(--ink); letter-spacing: -0.02em; }
+.brand span { color: var(--accent); }
+.nav-links { display: flex; gap: 18px; font-size: 0.92rem; flex-wrap: wrap; }
+main { padding: 40px 0 72px; }
+.badge {
+  display: inline-block; font-size: 0.78rem; font-weight: 600;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); margin-bottom: 14px;
+}
+h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 14px; }
+h2 { font-size: 1.45rem; letter-spacing: -0.02em; margin: 36px 0 12px; }
+h3 { font-size: 1.08rem; margin: 20px 0 8px; }
+p.lead { font-size: 1.12rem; color: var(--muted); max-width: 740px; margin: 0 0 24px; }
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px; margin: 24px 0 32px;
+}
+.stat {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 18px;
+}
+.stat strong { display: block; font-size: 1.5rem; letter-spacing: -0.02em; }
+.stat span { font-size: 0.85rem; color: var(--muted); }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 22px; margin: 20px 0;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+pre {
+  background: var(--code-bg); color: var(--code-ink);
+  padding: 16px 18px; border-radius: 10px; overflow-x: auto;
+  font-size: 0.86rem; line-height: 1.5; margin: 10px 0 16px;
+}
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9em; }
+p code, li code, td code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92rem; background: var(--surface); }
+th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+th { background: #f8fafc; font-weight: 600; }
+tr.highlight td { background: var(--accent-soft); font-weight: 600; }
+.btn {
+  display: inline-block; padding: 10px 16px; border-radius: 8px;
+  font-weight: 600; font-size: 0.92rem; border: 1px solid var(--accent);
+  background: var(--accent); color: #fff; cursor: pointer;
+}
+.btn.secondary { background: var(--surface); color: var(--accent); }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+.dropzone {
+  border: 2px dashed #94a3b8; border-radius: 12px; padding: 28px;
+  text-align: center; background: #f8fafc; transition: border-color .15s;
+}
+.dropzone.drag { border-color: var(--accent); background: var(--accent-soft); }
+.tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.tab-btn {
+  padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--surface); cursor: pointer; font-size: 0.85rem; font-weight: 600;
+}
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.status-line { font-size: 0.88rem; color: var(--muted); margin-top: 10px; }
+.status-line.ok { color: var(--ok); font-weight: 600; }
+.status-line.err { color: #b91c1c; font-weight: 600; }
+footer {
+  border-top: 1px solid var(--border); background: var(--surface);
+  padding: 28px 0; font-size: 0.86rem; color: var(--muted);
+}
+footer .foot-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+</style>
+  
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">CVIL <span>DeepChart</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/deepchart">DeepChart API</a>
+        <a href="/benchmarks">Benchmarks</a>
+        <a href="/versus">Compare</a>
+        <a href="/tools">Free Tools</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="https://github.com/cvil-ai">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    
+    <span class="badge">Comparison · Run Date 2026-12-18 · Reproducible via chart-eval-harness</span>
+    <h1>DeepChart vs LlamaParse for Chart Extraction</h1>
+    <p class="lead">On standalone scientific line charts (of190 live run, 2026-12-17), DeepChart 9/Dec beats LlamaParse Agentic Plus v2 by +13.30 pp ChartInfo (96.40% vs 83.10%), +47.24 pp tight F1@5 (94.68% vs 47.44%), and 24× lower Penalized NMAE (0.684% vs 16.22%) — winning 153–10 head-to-head at 8.8× lower latency (2.49 s vs 21.86 s) and 12.5× lower list price ($0.003 vs $0.0375). On multi-panel PDFs in ParseBench 2, LlamaParse leads overall (92.45 vs 88.23).</p>
+    <div class="btn-row">
+      <a class="btn" href="/tools/chart-to-csv">Try DeepChart Keyless</a>
+      <a class="btn secondary" href="/benchmarks">Full Benchmarks &amp; Frontier Plots</a>
+      <a class="btn secondary" href="https://github.com/cvil-ai/chart-eval-harness">Open Eval Harness (GitHub)</a>
+    </div>
+
+    <h2>Side-by-Side Breakdown (Verified 2026-12-18)</h2>
+    <table>
+      <thead>
+        <tr><th>Dimension</th><th>DeepChart by CVIL (<code>7978a05</code>)</th><th>LlamaParse (Agentic Plus v2)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Billing Unit</strong></td><td><strong>Per extracted chart</strong> ($0.003 list)</td><td>Per page (25 credits = $0.0375 list; $0.0563 obs. on PB2)</td></tr>
+        <tr class="highlight"><td><strong>Price per 1,000 Charts</strong></td><td><strong>$3.00</strong> (1,000/mo free tier)</td><td>$37.50 list ($56.25 obs. on PB2)</td></tr>
+        <tr class="highlight"><td><strong>Scientific <code>of190</code> (Live 2026-12-17..18)</strong></td><td><strong>96.40% ChartInfo · 94.68% F1@5 · 0.684% NMAE</strong></td><td>83.10% ChartInfo · 47.44% F1@5 · 16.22% NMAE (190/190 valid · 21.86 s · DC wins 153–10)</td></tr>
+        <tr><td><strong>ParseBench 2 (<code>pure_line_121</code>)</strong></td><td><strong>88.23 (#2 overall)</strong></td><td>92.45 (Agentic Plus) · 69.78 (Agentic)</td></tr>
+        <tr><td><strong>ParseBench 2 Single-Line (71)</strong></td><td><strong>92.09</strong> (92.57 unlab)</td><td>93.07 (Agentic Plus) · 77.22 (Agentic)</td></tr>
+        <tr><td><strong>Latency</strong></td><td><strong>2.49 s/img</strong> · 10.34 s/pg median PDF</td><td>21.86 s/img (of190) · 25.64 s/pg med (PB2)</td></tr>
+        <tr><td><strong>Keyless Access Before Signup</strong></td><td><strong>Yes — 20 charts/day</strong> (API, MCP, SDK, CLI)</td><td>Requires LlamaCloud account / API key</td></tr>
+        <tr><td><strong>Zero-Charge Guarantee</strong></td><td><strong>Yes</strong> — <code>billed_images = 0</code> on failures or chartless pages</td><td>Billed per page processed regardless of chart count</td></tr>
+        <tr><td><strong>Developer &amp; Agent Surfaces</strong></td><td>Official MCP Registry (<code>ai.cvil/deepchart</code>), PyPI, npm, LangChain, LlamaIndex, n8n</td><td>Varies (see vendor docs)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>When to Choose LlamaParse (Agentic Plus v2)</h3>
+        <ul><li>Maximum accuracy on dense multi-panel PDF pages (ParseBench 2 multi_line_50: 91.56 vs 82.75) or non-line charts justifies $0.0375/page and ~22–26s latency.</li><li>You want full-document Markdown parsing across text, tables, forms, and all chart types inside LlamaCloud.</li></ul>
+      </div>
+      <div class="card">
+        <h3>When to Choose DeepChart by CVIL</h3>
+        <ul><li>You need calibrated curve precision on standalone or scientific line charts: DeepChart beats LlamaParse v2 by +47.2 pp on F1@5 (94.68% vs 47.44%) and 24× lower NMAE (0.684% vs 16.22%).</li><li>You already use LlamaIndex (via our official `llama-index-readers-deepchart` &amp; `llama-index-tools-deepchart` packages) and want 12.5× lower cost and 8.8× faster image extraction.</li><li>You need pixel-stroke provenance (`native_stroke_ratio` &amp; calibrated axis bounds) and $0 billing on text-only pages.</li></ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Bottom Line</h3>
+      <p>LlamaParse Agentic Plus leads by 4.2 points on ParseBench 2 multi-panel PDFs; on standalone calibrated line charts (of190), DeepChart dominates 153–10 (+47.2 pp F1@5, 24× lower NMAE, 8.8× faster, 12.5× cheaper) and plugs straight into LlamaIndex.</p>
+    </div>
+
+    <h2>Test DeepChart on Your Own Chart in 10 Seconds (No API Key Required)</h2>
+    <pre><code># 1. Single chart image -> raw CSV
+curl -X POST https://api.cvil.ai/v1/tools/chart-to-csv -H "Accept: text/csv" -F "file=@chart.png"
+
+# 2. PDF report -> all line charts extracted ($0 billed on text-only pages)
+curl -X POST https://api.cvil.ai/v1/extract/pdf -F "file=@report.pdf" -F "pages=1-3"
+
+# 3. Python SDK or Hosted MCP (Official Registry: ai.cvil/deepchart)
+pip install deepchart
+claude mcp add --transport http deepchart https://mcp.cvil.ai/mcp</code></pre>
+    <p>
+      Audit every number yourself: <a href="/benchmarks">full benchmark tables</a> ·
+      <a href="https://github.com/cvil-ai/chart-eval-harness"><code>github.com/cvil-ai/chart-eval-harness</code></a> ·
+      <a href="/versus">all comparisons</a>.
+    </p>
+    
+  </main>
+  <footer>
+    <div class="wrap foot-grid">
+      <div><strong>Cambridge Visual Intelligence Labs (cvil.ai)</strong> · DeepChart v1 (`deepchart-2026-12-09`)</div>
+      <div>
+        <a href="/llms.txt">llms.txt</a> ·
+        <a href="/auth.md">auth.md</a> ·
+        <a href="/pricing.json">pricing.json</a> ·
+        <a href="/.well-known/agent-skills/index.json">agent-skills</a> ·
+        <a href="https://api.cvil.ai/openapi.json">OpenAPI</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

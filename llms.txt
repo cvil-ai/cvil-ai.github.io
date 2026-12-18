@@ -1,0 +1,39 @@
+# CVIL — DeepChart (The Chart API)
+
+> Cambridge Visual Intelligence Labs (cvil.ai) builds **DeepChart**, a specialized chart-to-data API that converts chart images (PNG, JPEG, WebP) into calibrated numeric (x, y) series, CSV, and Markdown tables in ~2.5s at $0.003 per image — with keyless access before signup and zero charge on failed or non-chart images.
+
+## Key Facts (Verified December 2026)
+
+- **Accuracy:** 96.40% ChartInfo mean (99.28% median, 94.68% F1@5, 0.684% NMAE) on 190 scientific charts (`of190`, #1/38 VLMs and beating live Reducto `r-1` + Advanced Chart Agent `90.51%` / `74.43%` F1@5 at 219.5s & $0.0709, LlamaParse Agentic Plus v2 `83.10%` / `47.44%` F1@5, Extend 2.5 `81.80%` / `44.49%` F1@5, and Pulse Ultra-2 `/charts` `38.88%` / `24.16%` F1@5); 95.12% on Official-2000; 94.07% on Health & Finance blind; **#2 overall on ParseBench 2 pure-line charts** (88.23 global, 92.09 single-line).
+- **Speed:** 2.49 seconds/image on pure CPU (zero GPU).
+- **Price:** **$0.003 per chart image** ($3.00 / 1,000 images). Keyless tier: 20 images/day per IP. Free developer tier: 1,000 images/month (no credit card). Failed extractions and images without charts are never billed (`billed_images: 0`).
+
+## Surfaces & Entry Points
+
+- [DeepChart Product Overview](https://cvil.ai/deepchart.md): Capabilities, benchmarks, and integration options.
+- [Public Benchmarks & Open Harness](https://cvil.ai/benchmarks.md): Reproducible ParseBench 2 (`pure_line_121`, #2 at 88.23) and CC BY 4.0 `of190` (96.40% ChartInfo, #1/38) — [github.com/cvil-ai/chart-eval-harness](https://github.com/cvil-ai/chart-eval-harness).
+- [Competitor Comparisons](/versus): [vs Reducto](https://cvil.ai/versus/reducto.md) · [vs LlamaParse](https://cvil.ai/versus/llamaparse.md) · [vs Extend](https://cvil.ai/versus/extend.md) · [vs Pulse](https://cvil.ai/versus/pulse.md) · [vs graph2table](https://cvil.ai/versus/graph2table.md) · [vs WebPlotDigitizer](https://cvil.ai/versus/webplotdigitizer.md).
+- [Agent Authentication & Keyless Signup](https://cvil.ai/auth.md): How to call DeepChart without a key or self-register an API key via HTTP (`POST https://api.cvil.ai/v1/auth/register`).
+- [Machine-Readable Pricing](https://cvil.ai/pricing.json): Structured per-image pricing, quotas, and zero-charge guarantees.
+- [Agent Skill Discovery Index](https://cvil.ai/.well-known/agent-skills/index.json): RFC 8615 skill index pointing to `SKILL.md`.
+- [Hosted MCP Server](https://mcp.cvil.ai/mcp): Remote Streamable HTTP MCP server (`ai.cvil/deepchart` in the Official MCP Registry). Works keyless: `claude mcp add --transport http deepchart https://mcp.cvil.ai/mcp`.
+- [OpenAPI 3.1 Specification](https://api.cvil.ai/openapi.json): Canonical REST contract for `POST https://api.cvil.ai/v1/extract`.
+- [Full Agent Manual](https://cvil.ai/llms-full.txt): Complete single-file reference for LLMs and coding agents.
+
+## SDKs, CLI & Ecosystem Connectors
+
+- **Python SDK (PyPI):** `pip install deepchart` — [github.com/cvil-ai/deepchart-python](https://github.com/cvil-ai/deepchart-python)
+- **TypeScript SDK (npm):** `npm install deepchart` — [github.com/cvil-ai/deepchart-js](https://github.com/cvil-ai/deepchart-js)
+- **Local stdio MCP wrapper (for local file paths):** `npx -y @cvil/deepchart-mcp`
+- **LangChain / LangGraph:** `langchain-deepchart` (`DeepChartLoader`, `DeepChartExtractTool`, `DeepChartPdfTool`, `DeepChartToolkit`) — [github.com/cvil-ai/langchain-deepchart](https://github.com/cvil-ai/langchain-deepchart)
+- **n8n Community Node & AI Agent Tool:** `n8n-nodes-deepchart` (binary/URL image + PDF chart extraction, keyless out of the box) — [github.com/cvil-ai/n8n-nodes-deepchart](https://github.com/cvil-ai/n8n-nodes-deepchart)
+- **LlamaIndex:** `llama-index-readers-deepchart` (`DeepChartReader`) & `llama-index-tools-deepchart` (`DeepChartToolSpec`) — [github.com/cvil-ai/llama-index-deepchart](https://github.com/cvil-ai/llama-index-deepchart)
+
+## Single-Purpose Keyless Tools
+
+- [Chart to CSV](https://cvil.ai/tools/chart-to-csv.md): `POST https://api.cvil.ai/v1/tools/chart-to-csv`
+- [Figure to JSON](https://cvil.ai/tools/figure-to-json.md): `POST https://api.cvil.ai/v1/tools/figure-to-json`
+- [Plot Image to Data](https://cvil.ai/tools/plot-image-to-data.md): `POST https://api.cvil.ai/v1/tools/plot-image-to-data`
+- [Scientific Figure to Table](https://cvil.ai/tools/scientific-figure-to-table.md): `POST https://api.cvil.ai/v1/tools/scientific-figure-to-table`
+- [Line Chart Digitizer](https://cvil.ai/tools/line-chart-digitizer.md): `POST https://api.cvil.ai/v1/tools/line-chart-digitizer`
+- [PDF Chart Extractor (ParseBench 2 #2)](https://cvil.ai/tools/pdf-chart-extractor.md): `POST https://api.cvil.ai/v1/extract/pdf` or `POST https://api.cvil.ai/v1/tools/pdf-chart-extractor` (billed only per extracted chart; $0 on chartless pages)
