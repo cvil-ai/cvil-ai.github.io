@@ -1,0 +1,8 @@
+# DeepChart Free Keyless Tools
+
+- [Chart Image to CSV](https://cvil.ai/tools/chart-to-csv.md): `POST https://api.cvil.ai/v1/tools/chart-to-csv` — Turn any PNG, JPEG, or WebP line chart into clean RFC-4180 CSV in ~2.5 seconds — 20 free charts/day without an API key.
+- [Figure Image to Structured JSON](https://cvil.ai/tools/figure-to-json.md): `POST https://api.cvil.ai/v1/tools/figure-to-json` — Extract calibrated (x, y) series, axis scales, units, and audit metadata as clean JSON — works keyless before signup.
+- [Plot Image to Numeric Data](https://cvil.ai/tools/plot-image-to-data.md): `POST https://api.cvil.ai/v1/tools/plot-image-to-data` — Recover exact (x, y) coordinates from static plot images automatically — 23.6× cheaper than Reducto Chart Agent and 166× cheaper than legacy chart APIs.
+- [Scientific Figure to Table](https://cvil.ai/tools/scientific-figure-to-table.md): `POST https://api.cvil.ai/v1/tools/scientific-figure-to-table` — Extract publication-ready Markdown, CSV, and JSON tables from papers and preprints — 96.40% ChartInfo accuracy (#1 of 34).
+- [Automated Line Chart Digitizer](https://cvil.ai/tools/line-chart-digitizer.md): `POST https://api.cvil.ai/v1/tools/line-chart-digitizer` — Stop clicking axis ticks by hand. DeepChart digitizes multi-series line curves automatically via API, MCP, CLI, or drag-and-drop.
+- [Extract Charts from PDF Reports](https://cvil.ai/tools/pdf-chart-extractor.md): `POST https://api.cvil.ai/v1/tools/pdf-chart-extractor` — Detect every line chart across PDF pages and return Markdown, CSV, and JSON — billed only per extracted chart ($0 on text-only pages).

@@ -1,0 +1,1576 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CVIL — Cambridge Visual Intelligence Labs | Complete Understanding of the Visual World</title>
+  <meta name="description" content="CVIL is an AI research lab building visual intelligence systems across science, documents, and the physical world — featuring DeepChart (free tier: 20/day keyless or 100/mo API, then $0.003/chart · 2.5s · 96.4% accuracy) and OpenChartBench." />
+  <meta name="theme-color" content="#09090b" />
+  <!-- Bing Webmaster Tools verification (set CVIL_BING_VERIFICATION env var or --bing-verification) -->
+  <meta name="msvalidate.01" content="" />
+  <link rel="canonical" href="https://cvil.ai/" />
+  <link rel="alternate" type="text/markdown" href="https://cvil.ai/index.md" />
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CVIL — Cambridge Visual Intelligence Labs" />
+  <meta property="og:title" content="CVIL — Cambridge Visual Intelligence Labs | Complete Understanding of the Visual World" />
+  <meta property="og:description" content="CVIL is an AI research lab building visual intelligence systems across science, documents, and the physical world — featuring DeepChart (free tier: 20/day keyless or 100/mo API, then $0.003/chart · 2.5s · 96.4% accuracy) and OpenChartBench." />
+  <meta property="og:url" content="https://cvil.ai/" />
+  <meta property="og:image" content="https://cvil.ai/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CVIL — Cambridge Visual Intelligence Labs | Complete Understanding of the Visual World" />
+  <meta name="twitter:description" content="CVIL is an AI research lab building visual intelligence systems across science, documents, and the physical world — featuring DeepChart (free tier: 20/day keyless or 100/mo API, then $0.003/chart · 2.5s · 96.4% accuracy) and OpenChartBench." />
+  <meta name="twitter:image" content="https://cvil.ai/og-card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z7DFSL3G0B"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Z7DFSL3G0B');</script>
+  <style>
+:root {
+  --bg: #09090b;
+  --surface: #111319;
+  --surface-2: #161922;
+  --surface-hover: #1b1f2b;
+  --ink: #fafafa;
+  --ink-2: #d4d4d8;
+  --muted: #a1a1aa;
+  --dim: #71717a;
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --sky: #38bdf8;
+  --sky-border: rgba(56, 189, 248, 0.32);
+  --emerald: #34d399;
+  --emerald-soft: rgba(52, 211, 153, 0.11);
+  --emerald-border: rgba(52, 211, 153, 0.28);
+  --amber: #fbbf24;
+  --amber-border: rgba(251, 191, 36, 0.26);
+  --indigo: #818cf8;
+  --rose: #fb7185;
+  --code-bg: #0b0d12;
+  --code-ink: #e4e4e7;
+  --radius: 14px;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; color-scheme: dark; overflow-x: clip; }
+body {
+  margin: 0;
+  overflow-x: clip;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 76% 38% at 50% -10%, rgba(56, 189, 248, 0.12), transparent 72%),
+    radial-gradient(ellipse 52% 28% at 86% 6%, rgba(129, 140, 248, 0.07), transparent 70%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.020) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.020) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: #7dd3fc; text-decoration: none; transition: color 0.15s ease; }
+a:hover { color: #bae6fd; text-decoration: underline; text-underline-offset: 3px; }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+/* Sticky Frosted Navigation */
+header.nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(9, 9, 11, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 62px;
+  gap: 16px;
+}
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.brand:hover { text-decoration: none; color: var(--ink); }
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 0;
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.84);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+.brand-mark i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  background: #fafafa;
+  font-style: normal;
+  transition: background 0.35s ease;
+}
+.brand:hover .brand-mark { background: #fafafa; border-color: #fafafa; }
+.brand:hover .brand-mark i { background: #09090b; }
+
+.nav-links { display: flex; align-items: center; gap: 4px; font-size: 0.87rem; flex-wrap: wrap; margin-left: auto; }
+.nav-links a {
+  color: var(--muted);
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.nav-links a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); text-decoration: none; }
+.nav-links a.active { color: var(--ink); background: rgba(255, 255, 255, 0.08); }
+.nav-cta {
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  background: var(--ink) !important;
+  color: #09090b !important;
+  font-weight: 600 !important;
+  font-size: 0.83rem !important;
+  margin-left: 6px;
+}
+.nav-cta:hover { background: #e4e4e7 !important; color: #09090b !important; }
+
+/* Main & Sections */
+#cvil-vision-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+main, footer { position: relative; z-index: 1; }
+main { padding: 52px 0 92px; }
+.lab-hero {
+  position: relative;
+  padding: 38px 0 28px;
+  overflow: hidden;
+}
+.lab-hero-copy { position: relative; z-index: 2; max-width: 660px; }
+.lab-hero-fx {
+  position: absolute;
+  top: -16px;
+  right: -28px;
+  width: 470px;
+  height: 350px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.92;
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 52%, rgba(0, 0, 0, 0.25) 86%, transparent 100%);
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 52%, rgba(0, 0, 0, 0.25) 86%, transparent 100%);
+}
+.home-hero { padding: 18px 0 28px; }
+.dc-hero-stage { position: relative; overflow: hidden; padding: 6px 0 12px; }
+.dc-hero-copy { position: relative; z-index: 2; }
+.page-hero { padding: 10px 0 24px; }
+.section { margin-top: 64px; }
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.section-sub { color: var(--muted); max-width: 680px; margin: 6px 0 0; font-size: 0.96rem; }
+
+/* Eyebrow & Typography */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #bae6fd;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.09);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  margin-bottom: 20px;
+}
+.eyebrow-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sky);
+  margin-bottom: 6px;
+}
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 4.8vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -0.04em;
+  margin: 0 0 18px;
+  max-width: 820px;
+  background: linear-gradient(180deg, #ffffff 35%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+h2 {
+  font-size: clamp(1.38rem, 2.5vw, 1.82rem);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+h3 {
+  font-size: 1.08rem;
+  font-weight: 650;
+  letter-spacing: -0.018em;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+p.lead {
+  font-size: clamp(1.04rem, 1.6vw, 1.18rem);
+  color: var(--muted);
+  max-width: 690px;
+  margin: 0 0 24px;
+  line-height: 1.64;
+}
+p.lead strong { color: var(--ink); font-weight: 600; }
+
+/* Featured Product Spotlight Card (on CVIL Lab Home) */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 34px 32px;
+  background:
+    radial-gradient(ellipse 60% 80% at 95% 0%, rgba(56, 189, 248, 0.12), transparent 65%),
+    linear-gradient(180deg, rgba(18, 21, 29, 0.90) 0%, rgba(12, 14, 20, 0.92) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+.spotlight-content { position: relative; z-index: 2; max-width: 820px; }
+.spotlight-card h2 { font-size: clamp(1.5rem, 2.8vw, 2.05rem); margin-bottom: 10px; max-width: 600px; }
+.spotlight-card p.spot-lead { color: var(--ink-2); max-width: 590px; font-size: 1.02rem; margin: 0; }
+.dc-chart-fx {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 58%;
+  min-width: 420px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.9;
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.96) 40%, rgba(0, 0, 0, 0.24) 74%, transparent 98%);
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.96) 40%, rgba(0, 0, 0, 0.24) 74%, transparent 98%);
+}
+.dc-chart-fx svg { width: 100%; height: 100%; display: block; }
+
+/* Thematic Micro-Backdrops & SVG Motion */
+.card-visual { position: relative; overflow: hidden; }
+.card-visual .card-body-z { position: relative; z-index: 2; }
+.card-bg-svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 230px;
+  height: 150px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.56;
+  -webkit-mask-image: radial-gradient(ellipse 92% 92% at 92% 14%, rgba(0, 0, 0, 0.95), transparent 84%);
+  mask-image: radial-gradient(ellipse 92% 92% at 92% 14%, rgba(0, 0, 0, 0.95), transparent 84%);
+}
+
+@keyframes cvilSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes cvilSpinRev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes cvilScanY {
+  0%, 100% { transform: translateY(0px); opacity: 0.2; }
+  12%, 88% { opacity: 0.85; }
+  50% { transform: translateY(210px); opacity: 0.85; }
+}
+@keyframes dcScanX {
+  0%, 100% { transform: translateX(0px); opacity: 0.15; }
+  10%, 90% { opacity: 0.9; }
+  50% { transform: translateX(300px); opacity: 0.9; }
+}
+@keyframes cvilPulseNode {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+.fx-spin-slow { transform-origin: 240px 160px; animation: cvilSpinSlow 52s linear infinite; }
+.fx-spin-rev { transform-origin: 240px 160px; animation: cvilSpinRev 38s linear infinite; }
+.fx-scan-y { animation: cvilScanY 7.5s ease-in-out infinite; }
+.fx-scan-x { animation: dcScanX 9s ease-in-out infinite; }
+.fx-pulse { transform-box: fill-box; transform-origin: center; animation: cvilPulseNode 3.4s ease-in-out infinite; }
+.fx-pulse-2 { transform-box: fill-box; transform-origin: center; animation: cvilPulseNode 4.1s ease-in-out 0.9s infinite; }
+.fx-pulse-3 { transform-box: fill-box; transform-origin: center; animation: cvilPulseNode 3.8s ease-in-out 1.7s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .fx-spin-slow, .fx-spin-rev, .fx-scan-y, .fx-scan-x, .fx-pulse, .fx-pulse-2, .fx-pulse-3 { animation: none; }
+}
+
+/* Compact 3-Stat Pill Strip */
+.stat-pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 4px; }
+.stat-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.stat-pill strong { font-size: 1.04rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.stat-pill.emerald strong { color: var(--emerald); }
+.stat-pill.sky strong { color: var(--sky); }
+.stat-pill span { font-size: 0.83rem; color: var(--muted); }
+
+/* Buttons */
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 22px 0 0; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { text-decoration: none; background: var(--surface-hover); border-color: rgba(255, 255, 255, 0.28); color: var(--ink); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn.primary {
+  background: linear-gradient(180deg, #fafafa 0%, #e4e4e7 100%);
+  color: #09090b;
+  border-color: transparent;
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.12);
+}
+.btn.primary:hover { background: #ffffff; color: #09090b; transform: translateY(-1px); }
+.btn.secondary { background: rgba(56, 189, 248, 0.10); border-color: var(--sky-border); color: #bae6fd; }
+.btn.secondary:hover { background: rgba(56, 189, 248, 0.18); color: #e0f2fe; }
+.btn.ghost { background: transparent; border-color: var(--border); color: var(--ink-2); }
+.btn.ghost:hover { background: rgba(255, 255, 255, 0.05); color: var(--ink); }
+.btn.sm { padding: 6px 12px; font-size: 0.8rem; border-radius: 8px; }
+
+/* Cards & Grids */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card {
+  background: linear-gradient(180deg, rgba(17, 19, 25, 0.88) 0%, rgba(13, 15, 20, 0.90) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.card-hover { transition: border-color 0.16s ease, transform 0.16s ease; }
+.card-hover:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+.card-emerald { border-color: var(--emerald-border); background: linear-gradient(180deg, rgba(52, 211, 153, 0.055) 0%, #0d0f14 100%); }
+.card-amber { border-color: var(--amber-border); background: linear-gradient(180deg, rgba(251, 191, 36, 0.05) 0%, #0d0f14 100%); }
+.card-sky { border-color: var(--sky-border); background: linear-gradient(180deg, rgba(56, 189, 248, 0.075) 0%, #0d0f14 100%); }
+.card p { color: var(--muted); margin: 8px 0 0; font-size: 0.93rem; }
+.card-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sky);
+  margin-bottom: 10px;
+}
+.card-kicker.emerald { color: var(--emerald); }
+.card-kicker.amber { color: var(--amber); }
+.card-kicker.indigo { color: var(--indigo); }
+.card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.muted-link { color: var(--dim); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; }
+
+.clean-list { margin: 8px 0 0; padding-left: 18px; color: var(--ink-2); }
+.clean-list li { margin: 7px 0; font-size: 0.91rem; }
+.clean-list li strong { color: var(--ink); }
+
+/* Callout & Proof Bar */
+.callout-box {
+  margin-top: 14px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(52, 211, 153, 0.065);
+  border: 1px solid rgba(52, 211, 153, 0.24);
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+.callout-box strong { color: var(--ink); }
+
+.proof-bar {
+  margin-top: 16px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.proof-note { margin: 0; font-size: 0.92rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.proof-note strong { color: var(--ink); }
+.proof-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+.ecosystem-row {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+}
+.ecosystem-row strong { color: var(--ink-2); font-weight: 600; }
+
+/* Live Playground Workbench */
+.playground-shell {
+  margin-top: 32px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #11131a 0%, #0b0d12 100%);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.50);
+  overflow: hidden;
+}
+.pg-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 18px;
+  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid var(--border);
+}
+.pg-title-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pg-dots { display: inline-flex; gap: 6px; }
+.pg-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); display: block; }
+.pg-endpoint {
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+.pg-method { color: var(--emerald); font-weight: 700; margin-right: 5px; }
+.pg-meta-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  font-variant-numeric: tabular-nums;
+}
+.timer-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #7dd3fc;
+  font-weight: 600;
+}
+.timer-pill.done {
+  background: rgba(52, 211, 153, 0.12);
+  border-color: rgba(52, 211, 153, 0.30);
+  color: var(--emerald);
+}
+.pg-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.pg-left {
+  padding: 18px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pg-right {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 0;
+}
+.sample-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sample-btn {
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+.sample-btn:hover { background: rgba(255, 255, 255, 0.06); border-color: var(--border-strong); }
+.sample-btn.active { background: rgba(56, 189, 248, 0.11); border-color: var(--sky-border); }
+.sample-btn strong { display: block; font-size: 0.8rem; font-weight: 650; color: var(--ink); }
+.sample-btn span { display: block; font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); margin-top: 1px; }
+
+.specimen-frame {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  max-height: 245px;
+  overflow: hidden;
+}
+.specimen-frame img { max-width: 100%; max-height: 228px; width: auto; height: auto; display: block; object-fit: contain; }
+
+.dropzone {
+  border: 1.5px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dropzone.drag { border-color: var(--sky); background: rgba(56, 189, 248, 0.10); }
+.dropzone.dropzone-stack { flex-direction: column; padding: 18px; }
+.dropzone input[type="file"] { font-size: 0.78rem; color: var(--muted); max-width: 220px; }
+.dropzone input[type="file"]::file-selector-button {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.77rem;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.pg-out-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.tabs { display: inline-flex; gap: 3px; padding: 3px; border-radius: 9px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); }
+.tab-btn {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.active { background: rgba(56, 189, 248, 0.16); color: #e0f2fe; }
+
+.pg-output-box {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-height: 278px;
+  max-height: 340px;
+  overflow: auto;
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  line-height: 1.55;
+  color: var(--code-ink);
+}
+.pg-output-box pre { margin: 0; padding: 0; background: transparent; border: 0; font-size: 0.79rem; }
+.pg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+.pg-table th, .pg-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  text-align: right;
+  white-space: nowrap;
+}
+.pg-table th:first-child, .pg-table td:first-child { text-align: left; }
+.pg-table th { color: var(--sky); font-weight: 600; background: rgba(56, 189, 248, 0.05); position: sticky; top: 0; }
+.pg-table td { color: var(--ink-2); }
+
+.status-line { font-size: 0.81rem; color: var(--muted); margin: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.status-line.ok { color: var(--emerald); font-weight: 600; }
+.status-line.err { color: var(--rose); font-weight: 600; }
+
+/* Code Blocks & Tabbed Code Switcher */
+.code-block, .code-tabs {
+  border-radius: 12px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin: 12px 0 14px;
+}
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.code-lang { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+.code-tab-list { display: flex; gap: 4px; flex-wrap: wrap; }
+.code-tab-btn {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.code-tab-btn:hover { color: var(--ink); background: rgba(255, 255, 255, 0.04); }
+.code-tab-btn.active { color: #e0f2fe; background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.30); }
+.copy-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.copy-btn:hover { background: rgba(255, 255, 255, 0.10); color: var(--ink); }
+.copy-btn.copied { border-color: var(--emerald-border); color: var(--emerald); background: var(--emerald-soft); }
+
+pre {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  padding: 15px 18px;
+  margin: 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.56;
+}
+code { font-family: var(--font-mono); font-size: 0.89em; }
+p code, li code, td code, span code, div.callout-box code {
+  background: rgba(255, 255, 255, 0.07);
+  padding: 1.5px 6px;
+  border-radius: 5px;
+  color: #e0f2fe;
+  font-size: 0.84em;
+}
+.code-panel { display: none; }
+.code-panel.active { display: block; }
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin: 14px 0;
+}
+table.data-table, table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+thead th {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.77rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
+tr.highlight td { background: rgba(56, 189, 248, 0.09); color: var(--ink); }
+.num { text-align: right; font-family: var(--font-mono); font-size: 0.84rem; white-space: nowrap; }
+.muted-cell { color: var(--muted); }
+.pill-emerald {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  color: var(--emerald);
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.details-card { margin-top: 14px; }
+.details-card summary { cursor: pointer; font-weight: 600; color: var(--sky); font-size: 0.9rem; }
+.plot-card { min-width: 0; }
+
+/* Pricing */
+.price-big {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  margin: 8px 0 4px;
+}
+.price-big small { font-size: 0.86rem; font-weight: 500; color: var(--muted); }
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border);
+  background: #070709;
+  padding: 40px 0 48px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.foot-cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 24px; }
+.foot-col h4 {
+  margin: 0 0 10px;
+  font-size: 0.76rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+.foot-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.foot-col a { color: var(--muted); }
+.foot-col a:hover { color: var(--ink); }
+.foot-bottom {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.79rem;
+  color: var(--dim);
+  font-family: var(--font-mono);
+}
+
+/* Backers & Contact / Hiring Sections on CVIL Home */
+.backers-card {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--surface) 0%, #0b0d12 100%);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.backers-col {
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.backers-col + .backers-col {
+  border-left: 1px solid var(--border);
+}
+.backers-label {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.backers-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px 40px;
+}
+.backer-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: brightness(0.84);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+.backer-link:hover { filter: brightness(1); transform: translateY(-1px); text-decoration: none; }
+.backer-link-vela { mix-blend-mode: lighten; }
+.backer-logo-invert { height: 34px; width: auto; max-width: 170px; object-fit: contain; filter: brightness(0) invert(1); }
+.backer-logo-vela { height: 50px; width: auto; max-width: 126px; object-fit: contain; }
+.backer-logo-radical { height: 34px; width: auto; max-width: 180px; object-fit: contain; filter: grayscale(1) invert(1) brightness(1.1); }
+
+.hiring-card {
+  border-radius: var(--radius);
+  padding: 28px 30px;
+  background:
+    radial-gradient(ellipse 50% 80% at 96% 0%, rgba(52, 211, 153, 0.08), transparent 70%),
+    linear-gradient(180deg, var(--surface) 0%, #0c0e14 100%);
+  border: 1px solid var(--emerald-border);
+  margin-bottom: 18px;
+}
+.hiring-card p { color: var(--ink-2); max-width: 780px; margin: 10px 0 0; font-size: 0.95rem; line-height: 1.65; }
+.hiring-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 20px; }
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 4px;
+}
+.contact-email:hover { color: var(--sky); }
+
+.svg-scroll-mobile { width: 100%; }
+.mobile-swipe-hint { display: none; font-family: var(--font-mono); font-size: 0.72rem; color: var(--dim); padding: 0 2px 6px; }
+
+@media (max-width: 960px) {
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pg-grid { grid-template-columns: 1fr; }
+  .pg-left { border-right: 0; border-bottom: 1px solid var(--border); }
+  .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lab-hero-fx { width: 340px; right: -10px; opacity: 0.36; }
+  .dc-chart-fx { width: 70%; min-width: 300px; opacity: 0.42; }
+}
+@media (max-width: 720px) {
+  .nav-inner {
+    flex-wrap: wrap;
+    min-height: 0;
+    padding: 10px 0 0;
+    gap: 0;
+  }
+  .nav-inner > .brand { order: 1; padding-bottom: 10px; }
+  .nav-inner > .nav-cta { order: 2; margin-left: auto; margin-bottom: 10px; padding: 7px 14px !important; }
+  .nav-inner > .nav-links {
+    order: 3;
+    flex-basis: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-top: 1px solid var(--border);
+    padding: 6px 0 8px;
+    gap: 2px;
+    margin: 0 -16px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .nav-inner > .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { white-space: nowrap; flex-shrink: 0; padding: 8px 11px; font-size: 0.85rem; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  main { padding: 26px 0 60px; }
+  .eyebrow { font-size: 0.69rem; padding: 5px 10px; }
+  .lab-hero { padding: 14px 0 12px; }
+  .lab-hero-fx { opacity: 0.22; width: 270px; top: -6px; right: -6px; }
+  .dc-chart-fx { opacity: 0.22; width: 100%; min-width: 0; }
+  .dc-chart-fx text { display: none; }
+  .spotlight-card, .hiring-card { padding: 20px; }
+  .backers-card { grid-template-columns: 1fr; }
+  .backers-col { padding: 22px 20px; }
+  .backers-col + .backers-col { border-left: 0; border-top: 1px solid var(--border); }
+  .grid-2, .grid-3, .sample-row, .foot-cols { grid-template-columns: 1fr; }
+  .pg-output-box { padding: 10px 8px; }
+  .pg-table { font-size: 0.72rem; }
+  .pg-table th, .pg-table td { padding: 6px 5px; }
+  .code-tab-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; max-width: 100%; }
+  .code-tab-list::-webkit-scrollbar { display: none; }
+  .code-tab-btn, .tab-btn, .copy-btn { white-space: nowrap; flex-shrink: 0; min-height: 36px; padding: 7px 12px; }
+  .btn.sm { min-height: 36px; padding: 8px 13px; }
+  .svg-scroll-mobile { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .svg-scroll-mobile svg { min-width: 660px; }
+  .mobile-swipe-hint { display: block; }
+}
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ResearchOrganization", "name": "Cambridge Visual Intelligence Labs (CVIL)", "alternateName": "CVIL", "url": "https://cvil.ai/", "description": "CVIL is an AI research lab building visual intelligence systems that turn complex visual information across science, documents, and the physical world into exact, structured understanding.", "sameAs": ["https://github.com/cvil-ai", "https://openchartbench.org"], "makesOffer": {"@type": "Offer", "itemOffered": {"@type": "SoftwareApplication", "name": "DeepChart by CVIL", "url": "https://cvil.ai/deepchart/"}, "price": "0.003", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <canvas id="cvil-vision-canvas" aria-hidden="true"></canvas>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <span>CVIL</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/deepchart/">DeepChart</a>
+        <a href="https://openchartbench.org" rel="noopener">Research &nearr;</a>
+        <a href="/benchmarks/">Benchmarks</a>
+        <a href="/tools/">Tools</a>
+        <a href="/pricing/">Pricing</a>
+      </nav>
+      <a class="nav-cta" href="/deepchart/#playground">Try Free &rarr;</a>
+    </div>
+  </header>
+  <main class="wrap">
+    
+    <section class="lab-hero">
+      
+<div class="lab-hero-fx" aria-hidden="true">
+  <svg viewBox="0 0 460 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="cvilEyeGlow" cx="52%" cy="48%" r="48%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+        <stop offset="55%" stop-color="#818cf8" stop-opacity="0.08" />
+        <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="cvilScanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+        <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.72" />
+        <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="cvilBeamFill" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.14" />
+      </linearGradient>
+    </defs>
+    <circle cx="240" cy="160" r="142" fill="url(#cvilEyeGlow)" />
+    <!-- Rotating calibrated optical rings -->
+    <g class="fx-spin-slow">
+      <circle cx="240" cy="160" r="126" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 9" />
+      <circle cx="240" cy="160" r="136" stroke="#818cf8" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="1 18" />
+      <line x1="240" y1="24" x2="240" y2="38" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2" />
+      <line x1="240" y1="282" x2="240" y2="296" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2" />
+      <line x1="104" y1="160" x2="118" y2="160" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2" />
+      <line x1="362" y1="160" x2="376" y2="160" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2" />
+    </g>
+    <g class="fx-spin-rev">
+      <circle cx="240" cy="160" r="88" stroke="#34d399" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="14 8 3 8" />
+    </g>
+    <!-- Structured visual understanding geometry (isometric prism + perception bounding box + extracted signal) -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <!-- Perspective coordinate plane -->
+      <path d="M116 218 L240 256 L364 218 L240 180 Z" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="1" fill="#38bdf8" fill-opacity="0.03" />
+      <line x1="178" y1="199" x2="302" y2="237" stroke="#38bdf8" stroke-opacity="0.11" stroke-width="1" />
+      <line x1="178" y1="237" x2="302" y2="199" stroke="#38bdf8" stroke-opacity="0.11" stroke-width="1" />
+      <!-- Isometric visual prism / spatial structure -->
+      <polygon points="240,86 302,122 240,158 178,122" stroke="#818cf8" stroke-opacity="0.48" stroke-width="1.2" fill="#818cf8" fill-opacity="0.06" />
+      <polygon points="178,122 240,158 240,218 178,182" stroke="#38bdf8" stroke-opacity="0.40" stroke-width="1.2" fill="#38bdf8" fill-opacity="0.04" />
+      <polygon points="302,122 240,158 240,218 302,182" stroke="#34d399" stroke-opacity="0.42" stroke-width="1.2" fill="#34d399" fill-opacity="0.05" />
+      <!-- Inner signal curve inside the visual frame -->
+      <path d="M138 192 C172 174, 198 118, 240 132 C276 144, 304 102, 344 96" stroke="#38bdf8" stroke-opacity="0.82" stroke-width="1.8" />
+      <path d="M138 206 C178 196, 210 156, 248 164 C284 172, 312 134, 344 128" stroke="#34d399" stroke-opacity="0.62" stroke-width="1.4" stroke-dasharray="4 4" />
+    </g>
+    <!-- Detection brackets [ ] around visual subject -->
+    <g stroke="#e4e4e7" stroke-opacity="0.42" stroke-width="1.4" fill="none">
+      <path d="M150 96 L150 82 L164 82" />
+      <path d="M330 96 L330 82 L316 82" />
+      <path d="M150 222 L150 236 L164 236" />
+      <path d="M330 222 L330 236 L316 236" />
+    </g>
+    <!-- Keypoint vertices -->
+    <circle class="fx-pulse" cx="240" cy="86" r="3.5" fill="#818cf8" />
+    <circle class="fx-pulse-2" cx="302" cy="122" r="3.5" fill="#34d399" />
+    <circle class="fx-pulse-3" cx="178" cy="122" r="3.5" fill="#38bdf8" />
+    <circle class="fx-pulse" cx="240" cy="158" r="4" fill="#fafafa" />
+    <circle class="fx-pulse-2" cx="344" cy="96" r="3.5" fill="#38bdf8" />
+    <!-- Optical scanning sweep beam -->
+    <g class="fx-scan-y">
+      <rect x="128" y="34" width="224" height="26" fill="url(#cvilBeamFill)" />
+      <line x1="120" y1="60" x2="360" y2="60" stroke="url(#cvilScanGrad)" stroke-width="1.5" />
+    </g>
+    <!-- Subtle monospace structured telemetry tags -->
+    <g font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94a3b8" fill-opacity="0.8">
+      <rect x="318" y="64" width="114" height="20" rx="5" fill="#0b0d12" fill-opacity="0.78" stroke="#38bdf8" stroke-opacity="0.34" />
+      <text x="326" y="77" fill="#bae6fd">VEC [0.84, 0.91]</text>
+      <rect x="292" y="246" width="128" height="20" rx="5" fill="#0b0d12" fill-opacity="0.78" stroke="#34d399" stroke-opacity="0.34" />
+      <text x="300" y="259" fill="#a7f3d0">STRUCTURED · 3D/2D</text>
+    </g>
+  </svg>
+</div>
+
+      <div class="lab-hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span>CVIL · Cambridge Visual Intelligence Labs</div>
+        <h1>Complete understanding of the visual world.</h1>
+        <p class="lead">
+          CVIL is an AI research lab building visual intelligence systems that turn complex visual
+          information&mdash;across science, documents, and the physical world&mdash;into exact, structured understanding.
+        </p>
+        <div class="btn-row">
+          <a class="btn primary" href="/deepchart/">Explore DeepChart &rarr;</a>
+          <a class="btn secondary" href="https://openchartbench.org" rel="noopener">OpenChartBench Research &nearr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="spotlight-card">
+        
+<div class="dc-chart-fx" aria-hidden="true">
+  <svg viewBox="0 0 560 300" preserveAspectRatio="xMaxYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="dcAreaSky" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="dcBeamV" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.16" />
+      </linearGradient>
+      <filter id="dcGlow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="3.5" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+    <!-- Calibrated scientific plot grid & axes -->
+    <g stroke="#ffffff" stroke-opacity="0.065" stroke-width="1">
+      <line x1="70" y1="42" x2="536" y2="42" />
+      <line x1="70" y1="94" x2="536" y2="94" />
+      <line x1="70" y1="146" x2="536" y2="146" />
+      <line x1="70" y1="198" x2="536" y2="198" />
+      <line x1="70" y1="250" x2="536" y2="250" stroke-opacity="0.16" />
+      <line x1="120" y1="36" x2="120" y2="256" stroke-dasharray="3 5" />
+      <line x1="220" y1="36" x2="220" y2="256" stroke-dasharray="3 5" />
+      <line x1="320" y1="36" x2="320" y2="256" stroke-dasharray="3 5" />
+      <line x1="420" y1="36" x2="420" y2="256" stroke-dasharray="3 5" />
+      <line x1="520" y1="36" x2="520" y2="256" stroke-dasharray="3 5" />
+    </g>
+    <!-- Axis tick labels -->
+    <g font-family="JetBrains Mono, monospace" font-size="9" fill="#71717a" fill-opacity="0.82" text-anchor="end">
+      <text x="552" y="36">100%</text>
+      <text x="552" y="106">75%</text>
+      <text x="552" y="158">50%</text>
+      <text x="552" y="210">25%</text>
+    </g>
+    <g font-family="JetBrains Mono, monospace" font-size="9" fill="#71717a" fill-opacity="0.82">
+      <text x="114" y="268">t0</text>
+      <text x="214" y="268">t1</text>
+      <text x="314" y="268">t2</text>
+      <text x="414" y="268">t3</text>
+      <text x="512" y="268">t4</text>
+    </g>
+    <!-- Shaded area under primary curve -->
+    <path d="M84 218 C136 208, 174 166, 224 142 C276 118, 314 134, 366 96 C418 58, 466 64, 526 48 L526 250 L84 250 Z" fill="url(#dcAreaSky)" />
+    <!-- Series 3 (amber dashed) -->
+    <path d="M84 236 C140 228, 186 214, 240 202 C292 190, 344 198, 404 176 C454 158, 490 152, 526 140" stroke="#fbbf24" stroke-opacity="0.52" stroke-width="1.6" stroke-dasharray="5 5" />
+    <!-- Series 2 (emerald) -->
+    <path d="M84 226 C144 202, 188 188, 244 164 C298 140, 342 152, 398 122 C448 95, 486 96, 526 84" stroke="#34d399" stroke-opacity="0.72" stroke-width="2" />
+    <!-- Series 1 (primary sky cyan with glow) -->
+    <path d="M84 218 C136 208, 174 166, 224 142 C276 118, 314 134, 366 96 C418 58, 466 64, 526 48" stroke="#38bdf8" stroke-width="2.4" filter="url(#dcGlow)" />
+    <!-- Extracted calibrated data points snapping onto curves -->
+    <g>
+      <circle cx="224" cy="142" r="4" fill="#09090b" stroke="#38bdf8" stroke-width="2" />
+      <circle class="fx-pulse" cx="366" cy="96" r="4.5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5" />
+      <circle class="fx-pulse-2" cx="466" cy="60" r="4" fill="#09090b" stroke="#38bdf8" stroke-width="2" />
+      <circle cx="526" cy="48" r="4.5" fill="#38bdf8" />
+      <circle cx="244" cy="164" r="3.5" fill="#09090b" stroke="#34d399" stroke-width="1.8" />
+      <circle class="fx-pulse-3" cx="398" cy="122" r="4" fill="#34d399" stroke="#d1fae5" stroke-width="1.3" />
+      <circle cx="526" cy="84" r="3.5" fill="#34d399" />
+      <circle cx="404" cy="176" r="3" fill="#fbbf24" />
+    </g>
+    <!-- Sweeping vertical extraction beam + live coordinate pill -->
+    <g class="fx-scan-x">
+      <rect x="130" y="34" width="38" height="216" fill="url(#dcBeamV)" />
+      <line x1="168" y1="34" x2="168" y2="250" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.3" stroke-dasharray="4 3" />
+      <circle cx="168" cy="170" r="4.5" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.3" />
+      <rect x="176" y="48" width="112" height="22" rx="6" fill="#0b0d12" fill-opacity="0.86" stroke="#38bdf8" stroke-opacity="0.4" />
+      <text x="184" y="62" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#bae6fd">EXTRACT &rarr; CSV</text>
+    </g>
+  </svg>
+</div>
+
+        <div class="spotlight-content">
+          <div class="card-kicker emerald">PRODUCT · LIVE API &amp; MCP</div>
+          <h2>DeepChart &mdash; Exact Data Extraction from Any Chart</h2>
+          <p class="spot-lead">
+            DeepChart turns scientific figures, financial reports, and PDF charts
+            into calibrated CSV &amp; JSON in 2.5 seconds. Free tier included (20 charts/day keyless
+            or 100/mo via API), then $0.003/chart.
+          </p>
+
+          <div class="stat-pills">
+            <div class="stat-pill emerald"><strong>96.4%</strong><span>Accuracy</span></div>
+            <div class="stat-pill sky"><strong>2.5s</strong><span>Avg Latency</span></div>
+            <div class="stat-pill emerald"><strong>Free Tier</strong><span>20/day keyless · 100/mo API</span></div>
+            <div class="stat-pill"><strong>$0.003</strong><span>/ chart after</span></div>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn primary" href="/deepchart/#playground">Try Live Playground &rarr;</a>
+            <a class="btn secondary" href="/pricing/">Pricing &amp; API</a>
+            <a class="btn ghost" href="/tools/">Free Tools</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid-2">
+        <div class="card card-hover card-visual">
+          
+<div class="card-bg-svg" aria-hidden="true">
+  <svg viewBox="0 0 230 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#ffffff" stroke-opacity="0.09" stroke-width="1">
+      <line x1="28" y1="22" x2="28" y2="128" />
+      <line x1="28" y1="128" x2="212" y2="128" />
+      <line x1="28" y1="58" x2="212" y2="58" stroke-dasharray="2 5" />
+      <line x1="28" y1="94" x2="212" y2="94" stroke-dasharray="2 5" />
+      <line x1="90" y1="22" x2="90" y2="128" stroke-dasharray="2 5" />
+      <line x1="152" y1="22" x2="152" y2="128" stroke-dasharray="2 5" />
+    </g>
+    <path d="M56 34 C94 38, 134 52, 186 84" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.4" stroke-dasharray="4 4" />
+    <circle cx="110" cy="64" r="3" fill="#a1a1aa" fill-opacity="0.55" />
+    <circle cx="128" cy="78" r="3" fill="#a1a1aa" fill-opacity="0.45" />
+    <circle cx="148" cy="54" r="3.2" fill="#fbbf24" fill-opacity="0.65" />
+    <circle cx="164" cy="92" r="3" fill="#fb7185" fill-opacity="0.55" />
+    <circle cx="182" cy="62" r="3.2" fill="#818cf8" fill-opacity="0.65" />
+    <circle cx="196" cy="48" r="3.2" fill="#34d399" fill-opacity="0.65" />
+    <circle cx="136" cy="104" r="2.8" fill="#a1a1aa" fill-opacity="0.4" />
+    <circle class="fx-pulse" cx="56" cy="34" r="5" fill="#38bdf8" />
+    <circle cx="56" cy="34" r="10" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.2" />
+  </svg>
+</div>
+
+          <div class="card-body-z">
+            <div class="card-kicker">OPEN BENCHMARK · CREATED &amp; MAINTAINED BY CVIL</div>
+            <h3>OpenChartBench</h3>
+            <p>
+              CVIL created and maintains OpenChartBench&mdash;an open, zero-leakage benchmark evaluating 38 AI models
+              and document parsers on numerical chart fidelity. Test up to 20 of your own charts free.
+            </p>
+            <div class="card-links">
+              <a href="https://openchartbench.org" rel="noopener">openchartbench.org &nearr;</a>
+              <a href="https://openchartbench.org/try/" rel="noopener">Try 20 Charts Free &nearr;</a>
+              <a href="https://github.com/cvil-ai/chart-eval-harness" rel="noopener">Eval Harness (GitHub) &nearr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-hover card-visual">
+          
+<div class="card-bg-svg" aria-hidden="true">
+  <svg viewBox="0 0 230 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#818cf8" stroke-opacity="0.4" stroke-width="1.15" stroke-linejoin="round">
+      <polygon points="145,24 196,52 145,80 94,52" fill="#818cf8" fill-opacity="0.06" />
+      <polygon points="94,52 145,80 145,130 94,102" fill="#38bdf8" fill-opacity="0.04" />
+      <polygon points="196,52 145,80 145,130 196,102" fill="#34d399" fill-opacity="0.04" />
+      <line x1="145" y1="24" x2="145" y2="80" stroke-dasharray="3 3" stroke-opacity="0.35" />
+      <line x1="94" y1="102" x2="196" y2="102" stroke-dasharray="3 4" stroke-opacity="0.22" />
+    </g>
+    <g stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1">
+      <line x1="56" y1="68" x2="94" y2="52" />
+      <line x1="56" y1="68" x2="94" y2="102" />
+    </g>
+    <circle class="fx-pulse-2" cx="145" cy="24" r="3.2" fill="#818cf8" />
+    <circle cx="196" cy="52" r="3" fill="#34d399" />
+    <circle cx="94" cy="52" r="3" fill="#38bdf8" />
+    <circle class="fx-pulse" cx="145" cy="80" r="3.6" fill="#fafafa" />
+    <circle cx="56" cy="68" r="2.8" fill="#38bdf8" />
+  </svg>
+</div>
+
+          <div class="card-body-z">
+            <div class="card-kicker indigo">RESEARCH HORIZON</div>
+            <h3>Beyond Charts &mdash; Research Horizon</h3>
+            <p>
+              Beyond charts, CVIL's research spans scientific diagrams, multi-modal documents,
+              technical schematics, and general high-precision visual understanding.
+            </p>
+            <div class="card-links">
+              <a href="/benchmarks/">CVIL Benchmarks &rarr;</a>
+              <a href="https://github.com/cvil-ai" rel="noopener">GitHub Research &nearr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Investors and compute partners">
+      <div class="backers-card">
+        <div class="backers-col">
+          <div class="backers-label">Backed by</div>
+          <div class="backers-logos">
+            <a class="backer-link" href="https://atlantic.vc/" target="_blank" rel="noopener noreferrer" aria-label="Atlantic Labs">
+              <img class="backer-logo-invert" src="/imgs/atlantic_labs_logo.png" alt="Atlantic Labs" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'" /><span style="display:none;font-family:var(--font-mono);font-size:0.9rem;color:var(--ink);">Atlantic Labs</span>
+            </a>
+            <a class="backer-link backer-link-vela" href="https://vela.partners/" target="_blank" rel="noopener noreferrer" aria-label="Vela Partners">
+              <img class="backer-logo-vela" src="/imgs/vela_partners_logo.png" alt="Vela Partners" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'" /><span style="display:none;font-family:var(--font-mono);font-size:0.9rem;color:var(--ink);">Vela Partners</span>
+            </a>
+          </div>
+        </div>
+        <div class="backers-col">
+          <div class="backers-label">Compute Supported by</div>
+          <div class="backers-logos">
+            <a class="backer-link" href="https://radical.vc/" target="_blank" rel="noopener noreferrer" aria-label="Radical Ventures">
+              <img class="backer-logo-radical" src="/imgs/radical_ventures_logo.png" alt="Radical Ventures" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'" /><span style="display:none;font-family:var(--font-mono);font-size:0.9rem;color:var(--ink);">Radical Ventures</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow-tag">Get in Touch</span>
+          <h2>Careers &amp; Contact</h2>
+          <p class="section-sub">Partner with us, deploy DeepChart at enterprise scale, or join our research and engineering team.</p>
+        </div>
+      </div>
+
+      <div class="hiring-card" id="careers">
+        <div class="card-kicker emerald" style="display:inline-flex;align-items:center;gap:8px;">
+          <span class="pulse-dot"></span>WE&rsquo;RE HIRING &middot; RESEARCH &amp; ENGINEERING
+        </div>
+        <h3>Join CVIL</h3>
+        <p>
+          We are seeking exceptional machine learning engineers and researchers interested in computer vision,
+          multimodal AI, and visual intelligence systems. If you enjoy building cutting-edge ML systems and
+          working on ambitious research problems, we would love to hear from you. PhD or strong ML engineering
+          &amp; research experience preferred.
+        </p>
+        <div class="hiring-actions">
+          <a class="btn primary" href="mailto:careers@cvil.ai">careers@cvil.ai &rarr;</a>
+          <span style="font-size:0.84rem;color:var(--muted);">Share your CV, publications, or GitHub profile.</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-hover">
+          <div class="card-kicker">GENERAL INQUIRIES &amp; PARTNERSHIPS</div>
+          <a class="contact-email" href="mailto:hello@cvil.ai">hello@cvil.ai &rarr;</a>
+          <p>
+            For product partnerships, enterprise volume deployments (100k+ charts/mo), research collaborations,
+            or general questions about CVIL and DeepChart.
+          </p>
+        </div>
+
+        <div class="card card-hover">
+          <div class="card-kicker indigo">INVESTORS</div>
+          <a class="contact-email" href="mailto:investors@cvil.ai">investors@cvil.ai &rarr;</a>
+          <p>
+            For investor relations, company updates, and institutional inquiries.
+          </p>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>CVIL</h4>
+          <p style="margin:0;color:#a1a1aa;font-size:0.84rem;max-width:290px;">
+            Cambridge Visual Intelligence Labs — complete understanding of the visual world.
+          </p>
+          <p style="margin:10px 0 0;color:#71717a;font-size:0.8rem;">
+            <a href="mailto:hello@cvil.ai" style="color:#a1a1aa;">hello@cvil.ai</a> &middot;
+            <a href="mailto:careers@cvil.ai" style="color:#a1a1aa;">careers@cvil.ai</a> &middot;
+            <a href="mailto:investors@cvil.ai" style="color:#a1a1aa;">investors@cvil.ai</a>
+          </p>
+        </div>
+        <div class="foot-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="/deepchart/">DeepChart</a></li>
+            <li><a href="/tools/">Free Tools</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+            <li><a href="/versus/">Comparisons</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Research</h4>
+          <ul>
+            <li><a href="https://openchartbench.org" rel="noopener">openchartbench.org &nearr;</a></li>
+            <li><a href="/benchmarks/">Benchmarks</a></li>
+            <li><a href="https://github.com/cvil-ai" rel="noopener">GitHub &nearr;</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Developers</h4>
+          <ul>
+            <li><a href="https://api.cvil.ai/openapi.json" rel="noopener">api.cvil.ai</a></li>
+            <li><a href="/deepchart/#quickstart">mcp.cvil.ai &middot; skills.sh</a></li>
+            <li><a href="/llms.txt">llms.txt</a> &middot; <a href="/auth.md">auth.md</a></li>
+            <li><a href="/pricing.json">pricing.json</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div>&copy; 2026 Cambridge Visual Intelligence Labs (cvil.ai)</div>
+        <div>
+          <a href="/privacy/" style="color:var(--muted);">Privacy Policy</a> &middot;
+          <a href="/terms/" style="color:var(--muted);">Terms of Service</a> &middot;
+          Visual Intelligence Research Lab
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+<script>
+(function () {
+  document.querySelectorAll("[data-tab-group]").forEach(function (group) {
+    var btns = group.querySelectorAll(".code-tab-btn");
+    var panels = group.querySelectorAll(".code-panel");
+    btns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = btn.getAttribute("data-tab");
+        btns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+        panels.forEach(function (p) { p.classList.toggle("active", p.getAttribute("data-panel") === target); });
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var container = btn.closest(".code-block, .code-tabs");
+      if (!container) return;
+      var activePanel = container.querySelector(".code-panel.active code") || container.querySelector("pre code");
+      if (!activePanel) return;
+      var txt = activePanel.textContent || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () {
+          var prev = btn.textContent;
+          btn.textContent = "Copied \u2713";
+          btn.classList.add("copied");
+          setTimeout(function () { btn.textContent = prev; btn.classList.remove("copied"); }, 1600);
+        });
+      }
+    });
+  });
+
+  /* Ambient Visual Understanding Field (perception constellation + optical curve manifold) */
+  var canvas = document.getElementById("cvil-vision-canvas");
+  if (canvas && canvas.getContext) {
+    var ctx = canvas.getContext("2d", { alpha: true });
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var w = 0, h = 0, dpr = 1;
+    var mouse = { x: -9999, y: -9999 }, target = { x: -9999, y: -9999 };
+    var nodes = [];
+    var nodeColors = [[56, 189, 248], [52, 211, 153], [129, 140, 248]];
+    var curveColors = [
+      { rgb: [56, 189, 248], a: 0.145, offset: 0.24 },
+      { rgb: [52, 211, 153], a: 0.115, offset: 0.44 },
+      { rgb: [129, 140, 248], a: 0.125, offset: 0.62 },
+      { rgb: [251, 191, 36], a: 0.085, offset: 0.78 }
+    ];
+
+    function seedNodes() {
+      nodes = [];
+      var count = Math.min(38, Math.max(18, Math.floor((w * h) / 42000)));
+      for (var i = 0; i < count; i++) {
+        nodes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: (Math.random() - 0.5) * 0.18,
+          r: 1.4 + Math.random() * 1.3,
+          c: nodeColors[i % nodeColors.length]
+        });
+      }
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!nodes.length) seedNodes();
+    }
+
+    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("mousemove", function (e) {
+      if (reduced) return;
+      target.x = e.clientX;
+      target.y = e.clientY;
+    }, { passive: true });
+    window.addEventListener("mouseleave", function () {
+      target.x = -9999;
+      target.y = -9999;
+    }, { passive: true });
+
+    resize();
+    var t = 0;
+
+    function waveNoise(x, z) {
+      return Math.sin(x * 0.55 + z) * 1.0 + Math.sin(x * 1.45 + z * 1.7) * 0.46 + Math.sin(x * 3.1 + z * 0.4) * 0.18;
+    }
+
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      mouse.x += (target.x - mouse.x) * 0.07;
+      mouse.y += (target.y - mouse.y) * 0.07;
+      var scrollShift = (window.scrollY || 0) * 0.00055;
+
+      /* Layer 1: Optical Curve Manifold */
+      var segs = 120;
+      ctx.lineWidth = 1.25;
+      for (var c = 0; c < curveColors.length; c++) {
+        var cc = curveColors[c];
+        ctx.beginPath();
+        ctx.strokeStyle = "rgba(" + cc.rgb[0] + "," + cc.rgb[1] + "," + cc.rgb[2] + "," + cc.a + ")";
+        var baseY = h * cc.offset;
+        for (var j = 0; j <= segs; j++) {
+          var nx = j / segs;
+          var px = nx * w;
+          var taper = Math.sin(nx * Math.PI);
+          var py = baseY + waveNoise(nx * 5.2, t * 0.45 + c * 1.35 + scrollShift) * (46 * taper);
+          if (!reduced && mouse.x > -500) {
+            var mdx = px - mouse.x;
+            var mdy = py - mouse.y;
+            var md = Math.hypot(mdx, mdy);
+            if (md < 220) {
+              py += (1 - md / 220) * 18 * Math.sin(md * 0.045 - t * 2.2);
+            }
+          }
+          if (j === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+
+      /* Layer 2: Visual Understanding Keypoint Mesh */
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        if (!reduced) {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < -20) n.x = w + 20;
+          if (n.x > w + 20) n.x = -20;
+          if (n.y < -20) n.y = h + 20;
+          if (n.y > h + 20) n.y = -20;
+        }
+      }
+
+      ctx.lineWidth = 0.85;
+      for (var a = 0; a < nodes.length; a++) {
+        var na = nodes[a];
+        for (var b = a + 1; b < nodes.length; b++) {
+          var nb = nodes[b];
+          var d = Math.hypot(na.x - nb.x, na.y - nb.y);
+          if (d < 150) {
+            var edgeAlpha = (1 - d / 150) * 0.095;
+            ctx.strokeStyle = "rgba(148, 163, 184, " + edgeAlpha.toFixed(3) + ")";
+            ctx.beginPath();
+            ctx.moveTo(na.x, na.y);
+            ctx.lineTo(nb.x, nb.y);
+            ctx.stroke();
+          }
+        }
+        var mDist = Math.hypot(na.x - mouse.x, na.y - mouse.y);
+        var boost = mDist < 220 ? (1 - mDist / 220) : 0;
+        if (boost > 0.08) {
+          ctx.strokeStyle = "rgba(" + na.c[0] + "," + na.c[1] + "," + na.c[2] + "," + (boost * 0.28).toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.moveTo(na.x, na.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+          /* Tiny corner detection bracket around illuminated perception node */
+          var s = 6 + boost * 3;
+          ctx.strokeStyle = "rgba(" + na.c[0] + "," + na.c[1] + "," + na.c[2] + "," + (boost * 0.52).toFixed(3) + ")";
+          ctx.strokeRect(na.x - s, na.y - s, s * 2, s * 2);
+        }
+        ctx.fillStyle = "rgba(" + na.c[0] + "," + na.c[1] + "," + na.c[2] + "," + (0.26 + boost * 0.62).toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(na.x, na.y, na.r + boost * 1.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (!reduced) {
+        t += 0.008;
+        requestAnimationFrame(frame);
+      }
+    }
+
+    frame();
+  }
+})();
+</script>
+
+</body>
+</html>
