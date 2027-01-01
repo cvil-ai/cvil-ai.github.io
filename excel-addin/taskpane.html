@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DeepChart by CVIL — Excel Add-in</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js" type="text/javascript"></script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --ok-bg: #ecfdf5;
+      --ok-border: #6ee7b7;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-border: #fca5a5;
+      --err-text: #991b1b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Inter, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .mark {
+      width: 24px; height: 24px; background: #09090b; border-radius: 5px;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .mark-inner { width: 14px; height: 14px; border: 2px solid #fafafa; display: grid; place-items: center; }
+    .mark-dot { width: 4px; height: 4px; background: #fafafa; }
+    .brand-title { font-weight: 700; font-size: 14px; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .quota-pill {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: #334155;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .tab-btn {
+      border: 0; background: transparent; padding: 6px 8px; border-radius: 6px;
+      font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer;
+    }
+    .tab-btn.active { background: #ffffff; color: var(--text); box-shadow: 0 1px 2px rgba(15,23,42,0.08); }
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .dropzone.dragover { border-color: var(--accent); background: #f0f9ff; }
+    .dropzone strong { display: block; font-size: 13px; margin-bottom: 4px; }
+    .dropzone span { display: block; font-size: 11.5px; color: var(--muted); }
+    .file-pill {
+      margin-top: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: #e0f2fe; color: #0369a1; border-radius: 7px; padding: 6px 9px;
+      font-size: 11.5px; font-family: var(--mono);
+    }
+    .file-pill button { border: 0; background: transparent; color: #0369a1; font-weight: 700; cursor: pointer; }
+    label.fld { display: block; font-size: 11.5px; font-weight: 600; color: #334155; margin: 8px 0 4px; }
+    input[type="text"], input[type="url"], input[type="password"], select {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 12.5px;
+      color: var(--text);
+      background: #ffffff;
+    }
+    input:focus, select:focus { outline: 2px solid rgba(2,132,199,0.22); border-color: var(--accent); }
+    .row-actions { display: flex; gap: 6px; margin-top: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+      border: 1px solid var(--border-strong); background: #ffffff; color: var(--text);
+      cursor: pointer; flex: 1;
+    }
+    .btn:hover:not(:disabled) { background: #f8fafc; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn.ok { background: #107c41; border-color: #107c41; color: #ffffff; }
+    .btn.ok:hover:not(:disabled) { background: #0c6334; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn.sm { padding: 5px 8px; font-size: 11.5px; }
+    .link-btn {
+      background: none; border: 0; padding: 0; color: var(--accent);
+      font-size: 11.5px; font-weight: 600; cursor: pointer; text-decoration: underline;
+    }
+    .banner {
+      margin-top: 10px; padding: 8px 10px; border-radius: 8px; font-size: 12px;
+      border: 1px solid var(--border); background: var(--surface);
+    }
+    .banner.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+    .banner.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .hidden { display: none !important; }
+    .card {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 10px;
+    }
+    .meta-grid {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;
+      font-family: var(--mono); font-size: 10.5px; color: #334155;
+    }
+    .chip { background: #ffffff; border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px; }
+    .svg-wrap {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px; margin-bottom: 8px;
+    }
+    .table-wrap {
+      max-height: 165px; overflow: auto;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11px; }
+    th, td { padding: 4px 6px; border-bottom: 1px solid #f1f5f9; text-align: left; white-space: nowrap; }
+    th { position: sticky; top: 0; background: #0f172a; color: #f8fafc; font-weight: 600; }
+    .chk-row { display: flex; align-items: center; gap: 7px; font-size: 12px; margin: 8px 0; color: #334155; }
+    details.settings {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: var(--surface);
+    }
+    details.settings summary { cursor: pointer; font-size: 12px; font-weight: 600; color: #334155; }
+    footer {
+      margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border);
+      font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    .spinner {
+      width: 13px; height: 13px; border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #ffffff; border-radius: 50%; animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><div class="mark-inner"><div class="mark-dot"></div></div></div>
+      <div>
+        <div class="brand-title">DeepChart</div>
+        <div class="brand-sub">by CVIL · Charts &rarr; Excel</div>
+      </div>
+    </div>
+    <button type="button" id="quotaPill" class="quota-pill" title="Manage API Key">Free: 20/day</button>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="upload">Upload / Paste</button>
+    <button type="button" class="tab-btn" data-tab="url">Image or PDF URL</button>
+  </div>
+
+  <!-- Tab 1: Upload / Paste -->
+  <section id="panelUpload">
+    <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload chart image or PDF">
+      <strong>Drop chart image or PDF</strong>
+      <span>PNG, JPEG, WebP (&le;10 MB) or PDF (&le;25 MB)</span>
+      <span style="margin-top:3px;color:#0284c7;font-weight:600;">Click to browse or press Ctrl+V / &#8984;V to paste</span>
+      <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,application/pdf" class="hidden" />
+    </div>
+    <div id="filePill" class="file-pill hidden">
+      <span id="fileName" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+      <button type="button" id="clearFileBtn" aria-label="Remove file">&times;</button>
+    </div>
+  </section>
+
+  <!-- Tab 2: URL -->
+  <section id="panelUrl" class="hidden">
+    <label class="fld" for="urlInput">Public HTTPS chart image or PDF URL</label>
+    <input type="url" id="urlInput" placeholder="https://.../chart.png or https://arxiv.org/pdf/..." />
+    <div style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:11px;color:var(--muted);">Direct PNG, JPEG, WebP, or PDF link</span>
+      <button type="button" id="sampleBtn" class="link-btn">Try sample chart</button>
+    </div>
+  </section>
+
+  <div id="pdfPagesWrap" class="hidden">
+    <label class="fld" for="pagesInput">PDF Pages (e.g. 1, 1-3, 2,5)</label>
+    <input type="text" id="pagesInput" value="1-3" placeholder="1-3" />
+  </div>
+
+  <div class="row-actions">
+    <button type="button" id="extractBtn" class="btn primary">Extract Chart Data</button>
+  </div>
+
+  <div id="statusBanner" class="banner hidden" role="status"></div>
+
+  <!-- Results card -->
+  <section id="resultCard" class="card hidden">
+    <div id="panelSelectorWrap" class="hidden" style="margin-bottom:8px;">
+      <label class="fld" for="panelSelect" style="margin-top:0;">Detected PDF Chart Panel</label>
+      <select id="panelSelect"></select>
+    </div>
+
+    <div id="resultTitle" style="font-weight:700;font-size:13px;margin-bottom:6px;"></div>
+    <div id="metaGrid" class="meta-grid"></div>
+    <div id="svgWrap" class="svg-wrap hidden"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead id="tblHead"></thead>
+        <tbody id="tblBody"></tbody>
+      </table>
+    </div>
+
+    <label class="chk-row">
+      <input type="checkbox" id="insertChartChk" checked />
+      <span>Also insert native Excel line chart</span>
+    </label>
+
+    <div class="row-actions">
+      <button type="button" id="insertActiveBtn" class="btn ok">Insert at Active Cell</button>
+      <button type="button" id="insertNewBtn" class="btn">New Sheet</button>
+    </div>
+    <div class="row-actions" style="margin-top:6px;">
+      <button type="button" id="copyCsvBtn" class="btn sm">Copy CSV</button>
+      <button type="button" id="downloadCsvBtn" class="btn sm">Download CSV</button>
+    </div>
+  </section>
+
+  <details id="settingsDrawer" class="settings">
+    <summary>API Key &amp; Quota (Optional)</summary>
+    <p style="font-size:11.5px;color:var(--muted);margin:6px 0 8px;">
+      Works free without an account (20 charts/day). Add a free CVIL API key for 100 charts/month or prepaid packs ($0.003/chart).
+    </p>
+    <label class="fld" for="apiKeyInput">CVIL API Key</label>
+    <input type="password" id="apiKeyInput" placeholder="dc_live_... or cvil_live_..." autocomplete="off" />
+    <div class="row-actions" style="margin-top:8px;">
+      <button type="button" id="saveKeyBtn" class="btn sm primary">Save Key</button>
+      <button type="button" id="clearKeyBtn" class="btn sm">Clear</button>
+    </div>
+    <div id="keyMsg" style="font-size:11px;color:var(--muted);margin-top:6px;"></div>
+    <p style="font-size:11px;margin:8px 0 0;">
+      <a href="https://cvil.ai/pricing/" target="_blank" rel="noopener">Get a free key (100/mo) or credits &nearr;</a>
+    </p>
+  </details>
+
+  <footer>
+    <span><a href="https://cvil.ai/privacy/" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://cvil.ai/terms/" target="_blank" rel="noopener">Terms</a></span>
+    <a href="mailto:hello@cvil.ai">hello@cvil.ai</a>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var API_BASE = "https://api.cvil.ai";
+      var STORAGE_KEY = "deepchart_excel_api_key";
+      var SAMPLE_URL = "https://raw.githubusercontent.com/cvil-ai/chart-eval-harness/main/data/of190/images/style--econ-yields-03--r001--a.png";
+      var COLORS = ["#0284c7", "#107c41", "#d97706", "#7c3aed", "#dc2626", "#0891b2", "#4f46e5"];
+      var FORMULA_TRIGGER_RE = /^[=+\-@\t\r]/;
+
+      var state = {
+        tab: "upload",
+        file: null,
+        apiKey: "",
+        charts: [],
+        activeIndex: 0,
+        excelReady: false
+      };
+
+      var els = {
+        quotaPill: document.getElementById("quotaPill"),
+        panelUpload: document.getElementById("panelUpload"),
+        panelUrl: document.getElementById("panelUrl"),
+        dropzone: document.getElementById("dropzone"),
+        fileInput: document.getElementById("fileInput"),
+        filePill: document.getElementById("filePill"),
+        fileName: document.getElementById("fileName"),
+        clearFileBtn: document.getElementById("clearFileBtn"),
+        urlInput: document.getElementById("urlInput"),
+        sampleBtn: document.getElementById("sampleBtn"),
+        pdfPagesWrap: document.getElementById("pdfPagesWrap"),
+        pagesInput: document.getElementById("pagesInput"),
+        extractBtn: document.getElementById("extractBtn"),
+        statusBanner: document.getElementById("statusBanner"),
+        resultCard: document.getElementById("resultCard"),
+        panelSelectorWrap: document.getElementById("panelSelectorWrap"),
+        panelSelect: document.getElementById("panelSelect"),
+        resultTitle: document.getElementById("resultTitle"),
+        metaGrid: document.getElementById("metaGrid"),
+        svgWrap: document.getElementById("svgWrap"),
+        tblHead: document.getElementById("tblHead"),
+        tblBody: document.getElementById("tblBody"),
+        insertChartChk: document.getElementById("insertChartChk"),
+        insertActiveBtn: document.getElementById("insertActiveBtn"),
+        insertNewBtn: document.getElementById("insertNewBtn"),
+        copyCsvBtn: document.getElementById("copyCsvBtn"),
+        downloadCsvBtn: document.getElementById("downloadCsvBtn"),
+        settingsDrawer: document.getElementById("settingsDrawer"),
+        apiKeyInput: document.getElementById("apiKeyInput"),
+        saveKeyBtn: document.getElementById("saveKeyBtn"),
+        clearKeyBtn: document.getElementById("clearKeyBtn"),
+        keyMsg: document.getElementById("keyMsg")
+      };
+
+      // Initialize Office.js cleanly (also works standalone in browser preview)
+      if (typeof Office !== "undefined" && typeof Office.onReady === "function") {
+        Office.onReady(function (info) {
+          state.excelReady = Boolean(info && info.host === Office.HostType.Excel && typeof Excel !== "undefined");
+        });
+      }
+
+      function showStatus(msg, kind) {
+        els.statusBanner.textContent = msg;
+        els.statusBanner.className = "banner" + (kind ? " " + kind : "");
+        els.statusBanner.classList.remove("hidden");
+      }
+      function clearStatus() {
+        els.statusBanner.classList.add("hidden");
+      }
+      function setBusy(busy, label) {
+        els.extractBtn.disabled = busy;
+        els.extractBtn.innerHTML = busy
+          ? '<span class="spinner"></span><span>' + (label || "Extracting...") + "</span>"
+          : "Extract Chart Data";
+      }
+
+      function sanitizeCellValue(value) {
+        if (value === null || value === undefined) return "";
+        if (typeof value === "number") return isFinite(value) ? value : "";
+        var s = String(value);
+        if (s === "") return "";
+        if (/^-?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s.trim())) {
+          var parsed = Number(s.trim());
+          if (isFinite(parsed)) return parsed;
+        }
+        if (FORMULA_TRIGGER_RE.test(s)) return "'" + s;
+        return s;
+      }
+
+      function sanitizeWorksheetName(raw) {
+        var cleaned = String(raw || "DeepChart")
+          .replace(/[:\\\/\?\*\[\]]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim()
+          .replace(/^'+|'+$/g, "");
+        if (!cleaned) cleaned = "DeepChart";
+        return cleaned.slice(0, 26);
+      }
+
+      function escapeHtml(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function isPdfInput() {
+        if (state.tab === "upload") {
+          return Boolean(state.file && (state.file.type === "application/pdf" || /\.pdf$/i.test(state.file.name || "")));
+        }
+        var u = (els.urlInput.value || "").trim().toLowerCase();
+        return u.endsWith(".pdf") || u.indexOf("/pdf/") !== -1;
+      }
+
+      function syncPdfPagesVisibility() {
+        els.pdfPagesWrap.classList.toggle("hidden", !isPdfInput());
+      }
+
+      function setSelectedFile(f) {
+        state.file = f || null;
+        if (state.file) {
+          var kb = Math.max(1, Math.round(state.file.size / 1024));
+          els.fileName.textContent = (state.file.name || "pasted-chart.png") + " (" + kb + " KB)";
+          els.filePill.classList.remove("hidden");
+        } else {
+          els.filePill.classList.add("hidden");
+          els.fileInput.value = "";
+        }
+        syncPdfPagesVisibility();
+      }
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.tab = btn.getAttribute("data-tab");
+          document.querySelectorAll(".tab-btn").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          els.panelUpload.classList.toggle("hidden", state.tab !== "upload");
+          els.panelUrl.classList.toggle("hidden", state.tab !== "url");
+          syncPdfPagesVisibility();
+        });
+      });
+
+      // Dropzone + file picker + paste
+      els.dropzone.addEventListener("click", function () { els.fileInput.click(); });
+      els.dropzone.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); els.fileInput.click(); }
+      });
+      els.fileInput.addEventListener("change", function () {
+        if (els.fileInput.files && els.fileInput.files[0]) {
+          setSelectedFile(els.fileInput.files[0]);
+          clearStatus();
+        }
+      });
+      ["dragenter", "dragover"].forEach(function (evt) {
+        els.dropzone.addEventListener(evt, function (e) { e.preventDefault(); els.dropzone.classList.add("dragover"); });
+      });
+      ["dragleave", "drop"].forEach(function (evt) {
+        els.dropzone.addEventListener(evt, function (e) { e.preventDefault(); els.dropzone.classList.remove("dragover"); });
+      });
+      els.dropzone.addEventListener("drop", function (e) {
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          setSelectedFile(e.dataTransfer.files[0]);
+          clearStatus();
+        }
+      });
+      window.addEventListener("paste", function (e) {
+        if (document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA")) {
+          return;
+        }
+        var items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].type && items[i].type.indexOf("image/") === 0) {
+            var blob = items[i].getAsFile();
+            if (blob) {
+              setSelectedFile(blob);
+              state.tab = "upload";
+              document.querySelector('.tab-btn[data-tab="upload"]').click();
+              showStatus("Pasted chart image from clipboard. Click Extract Chart Data.", "ok");
+              break;
+            }
+          }
+        }
+      });
+      els.clearFileBtn.addEventListener("click", function () { setSelectedFile(null); });
+      els.urlInput.addEventListener("input", syncPdfPagesVisibility);
+      els.sampleBtn.addEventListener("click", function () {
+        els.urlInput.value = SAMPLE_URL;
+        syncPdfPagesVisibility();
+        clearStatus();
+      });
+      els.quotaPill.addEventListener("click", function () {
+        els.settingsDrawer.open = !els.settingsDrawer.open;
+      });
+
+      function maskKey(k) {
+        return (k.length > 12 ? k.slice(0, 12) : k.slice(0, 4)) + "••••";
+      }
+
+      function loadSavedKey() {
+        try {
+          var saved = (localStorage.getItem(STORAGE_KEY) || "").trim();
+          if (saved) {
+            state.apiKey = saved;
+            els.apiKeyInput.placeholder = maskKey(saved);
+            els.keyMsg.textContent = "Saved key: " + maskKey(saved);
+            els.quotaPill.textContent = "API Key active";
+          }
+        } catch (e) {}
+        refreshUsage();
+      }
+
+      function refreshUsage() {
+        var hdrs = state.apiKey ? { Authorization: "Bearer " + state.apiKey } : {};
+        fetch(API_BASE + "/v1/usage", { headers: hdrs })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (u) {
+            if (!u) return;
+            if (u.remaining !== undefined && u.limit !== undefined) {
+              els.quotaPill.textContent = (u.tier || "free") + ": " + u.remaining + "/" + u.limit;
+            }
+          })
+          .catch(function () {});
+      }
+
+      els.saveKeyBtn.addEventListener("click", function () {
+        var val = (els.apiKeyInput.value || "").trim();
+        if (!val) {
+          els.keyMsg.textContent = "Paste your dc_live_... key first, or click Clear.";
+          return;
+        }
+        if (val.length > 256 || /\s/.test(val)) {
+          els.keyMsg.textContent = "Invalid API key format.";
+          return;
+        }
+        state.apiKey = val;
+        try { localStorage.setItem(STORAGE_KEY, val); } catch (e) {}
+        els.apiKeyInput.value = "";
+        els.apiKeyInput.placeholder = maskKey(val);
+        els.keyMsg.textContent = "Saved key: " + maskKey(val);
+        els.quotaPill.textContent = "API Key active";
+        refreshUsage();
+      });
+
+      els.clearKeyBtn.addEventListener("click", function () {
+        state.apiKey = "";
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        els.apiKeyInput.value = "";
+        els.apiKeyInput.placeholder = "dc_live_... or cvil_live_...";
+        els.keyMsg.textContent = "API key cleared (keyless free mode).";
+        els.quotaPill.textContent = "Free: 20/day";
+        refreshUsage();
+      });
+
+      function normalizeChart(ch, idx, fallbackMeta) {
+        var table = ch.table || {};
+        var cols = Array.isArray(table.columns) ? table.columns : [];
+        var rows = Array.isArray(table.rows) ? table.rows : [];
+        var axes = ch.axes || {};
+        var xLabel = (axes.x && axes.x.label) || cols[0] || "X";
+        var yLabel = (axes.y && axes.y.label) || (cols.length === 2 ? cols[1] : "");
+        return {
+          title: ch.title || ("Chart " + (idx + 1)),
+          chart_type: ch.chart_type || "line",
+          xLabel: xLabel,
+          yLabel: yLabel,
+          columns: cols,
+          rows: rows,
+          series: Array.isArray(ch.series) ? ch.series : [],
+          csv: ch.csv || "",
+          meta: ch.meta || fallbackMeta || {}
+        };
+      }
+
+      function renderMiniSvg(chart) {
+        if (!chart.series || !chart.series.length) {
+          els.svgWrap.classList.add("hidden");
+          return;
+        }
+        var pts = [];
+        chart.series.forEach(function (s, si) {
+          (s.points || []).forEach(function (p) {
+            var x = Number(p.x), y = Number(p.y);
+            if (isFinite(x) && isFinite(y)) pts.push({ x: x, y: y, si: si });
+          });
+        });
+        if (pts.length < 2) {
+          els.svgWrap.classList.add("hidden");
+          return;
+        }
+        var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        pts.forEach(function (p) {
+          if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
+          if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
+        });
+        var dx = (maxX - minX) || 1, dy = (maxY - minY) || 1;
+        var W = 280, H = 96, pad = 10;
+        var paths = chart.series.map(function (s, si) {
+          var d = [];
+          (s.points || []).forEach(function (p) {
+            var x = Number(p.x), y = Number(p.y);
+            if (!isFinite(x) || !isFinite(y)) return;
+            var px = pad + ((x - minX) / dx) * (W - 2 * pad);
+            var py = H - pad - ((y - minY) / dy) * (H - 2 * pad);
+            d.push((d.length ? "L" : "M") + px.toFixed(1) + "," + py.toFixed(1));
+          });
+          if (d.length < 2) return "";
+          return '<path d="' + d.join(" ") + '" fill="none" stroke="' + COLORS[si % COLORS.length] + '" stroke-width="1.8" stroke-linejoin="round" />';
+        }).join("");
+        els.svgWrap.innerHTML =
+          '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="96" role="img" aria-label="Extracted curve preview">' +
+          '<line x1="' + pad + '" y1="' + (H - pad) + '" x2="' + (W - pad) + '" y2="' + (H - pad) + '" stroke="#cbd5e1" stroke-width="1"/>' +
+          '<line x1="' + pad + '" y1="' + pad + '" x2="' + pad + '" y2="' + (H - pad) + '" stroke="#cbd5e1" stroke-width="1"/>' +
+          paths +
+          "</svg>";
+        els.svgWrap.classList.remove("hidden");
+      }
+
+      function renderActiveChart() {
+        var chart = state.charts[state.activeIndex];
+        if (!chart) return;
+        els.resultTitle.textContent = chart.title;
+
+        var chips = [
+          chart.columns.length + " cols",
+          chart.rows.length + " rows",
+          chart.series.length + " series"
+        ];
+        if (chart.meta && chart.meta.latency_ms) chips.push(chart.meta.latency_ms + " ms");
+        els.metaGrid.innerHTML = chips.map(function (c) {
+          return '<span class="chip">' + escapeHtml(c) + "</span>";
+        }).join("");
+
+        renderMiniSvg(chart);
+
+        els.tblHead.innerHTML = "<tr>" + chart.columns.map(function (c) {
+          return "<th>" + escapeHtml(String(c)) + "</th>";
+        }).join("") + "</tr>";
+
+        var previewRows = chart.rows.slice(0, 40);
+        els.tblBody.innerHTML = previewRows.map(function (row) {
+          return "<tr>" + row.map(function (val) {
+            var s = (val === null || val === undefined) ? "" : (typeof val === "number" ? Number(val.toFixed(4)).toString() : String(val));
+            return "<td>" + escapeHtml(s) + "</td>";
+          }).join("") + "</tr>";
+        }).join("");
+        if (chart.rows.length > previewRows.length) {
+          els.tblBody.innerHTML += '<tr><td colspan="' + chart.columns.length + '" style="color:#64748b;text-align:center;">+ ' + (chart.rows.length - previewRows.length) + " more rows (all inserted into Excel)</td></tr>";
+        }
+        els.resultCard.classList.remove("hidden");
+      }
+
+      els.panelSelect.addEventListener("change", function () {
+        state.activeIndex = Number(els.panelSelect.value) || 0;
+        renderActiveChart();
+      });
+
+      els.extractBtn.addEventListener("click", function () {
+        clearStatus();
+        els.resultCard.classList.add("hidden");
+
+        var pdf = isPdfInput();
+        var endpoint = API_BASE + (pdf ? "/v1/extract-pdf" : "/v1/extract");
+        var headers = {};
+        if (state.apiKey) headers["Authorization"] = "Bearer " + state.apiKey;
+        var fetchOpts = { method: "POST", headers: headers };
+
+        if (state.tab === "upload") {
+          if (!state.file) {
+            showStatus("Please drop, browse, or paste a chart image or PDF first.", "err");
+            return;
+          }
+          var fd = new FormData();
+          fd.append("file", state.file, state.file.name || (pdf ? "document.pdf" : "chart.png"));
+          if (pdf) {
+            fd.append("pages", (els.pagesInput.value || "1-3").trim());
+          } else {
+            fd.append("formats", "json,table,csv");
+          }
+          fetchOpts.body = fd;
+        } else {
+          var url = (els.urlInput.value || "").trim();
+          if (!/^https?:\/\//i.test(url)) {
+            showStatus("Please enter a valid http(s):// image or PDF URL.", "err");
+            return;
+          }
+          headers["Content-Type"] = "application/json";
+          var payload = pdf
+            ? { pdf_url: url, pages: (els.pagesInput.value || "1-3").trim() }
+            : { image_url: url, formats: ["json", "table", "csv"] };
+          fetchOpts.body = JSON.stringify(payload);
+        }
+
+        setBusy(true, pdf ? "Scanning PDF..." : "Extracting chart...");
+        fetch(endpoint, fetchOpts)
+          .then(function (resp) {
+            var rem = resp.headers.get("X-RateLimit-Remaining");
+            var lim = resp.headers.get("X-RateLimit-Limit");
+            var tier = resp.headers.get("X-DeepChart-Tier") || "free";
+            if (rem !== null && lim !== null) {
+              els.quotaPill.textContent = tier + ": " + rem + "/" + lim;
+            }
+            return resp.json().then(function (data) { return { ok: resp.ok, status: resp.status, data: data }; });
+          })
+          .then(function (res) {
+            setBusy(false);
+            if (!res.ok) {
+              var msg = (res.data && res.data.error && res.data.error.message) || ("Request failed (HTTP " + res.status + ").");
+              showStatus(msg, "err");
+              return;
+            }
+            var charts = [];
+            if (pdf) {
+              var list = Array.isArray(res.data.charts) ? res.data.charts : [];
+              charts = list.map(function (c, i) { return normalizeChart(c, i, res.data.meta); });
+            } else if (res.data.status === "ok") {
+              charts = [normalizeChart(res.data, 0, res.data.meta)];
+            } else {
+              var errMsg = (res.data.error && res.data.error.message) || "No 2D line chart detected (billed_images=0).";
+              showStatus(errMsg, "err");
+              return;
+            }
+            if (!charts.length) {
+              showStatus("No 2D line charts found on the selected pages (billed_images=0).", "err");
+              return;
+            }
+            state.charts = charts;
+            state.activeIndex = 0;
+            if (charts.length > 1) {
+              els.panelSelect.innerHTML = charts.map(function (c, i) {
+                return '<option value="' + i + '">Panel ' + (i + 1) + ": " + escapeHtml(c.title) + " (" + c.rows.length + " rows)</option>";
+              }).join("");
+              els.panelSelectorWrap.classList.remove("hidden");
+            } else {
+              els.panelSelectorWrap.classList.add("hidden");
+            }
+            renderActiveChart();
+          })
+          .catch(function (err) {
+            setBusy(false);
+            showStatus("Network error contacting api.cvil.ai: " + (err && err.message ? err.message : String(err)), "err");
+          });
+      });
+
+      async function insertIntoExcel(targetMode) {
+        var chart = state.charts[state.activeIndex];
+        if (!chart) return;
+        if (!state.excelReady || typeof Excel === "undefined") {
+          showStatus("Browser preview mode: open inside Microsoft Excel to insert cells (you can still Copy or Download CSV).", "err");
+          return;
+        }
+        els.insertActiveBtn.disabled = true;
+        els.insertNewBtn.disabled = true;
+        showStatus("Writing " + chart.rows.length + " rows to Excel...", "");
+
+        var colCount = chart.columns.length;
+        var matrix = [chart.columns.map(sanitizeCellValue)];
+        for (var r = 0; r < chart.rows.length; r++) {
+          var src = chart.rows[r];
+          var rowOut = [];
+          for (var c = 0; c < colCount; c++) {
+            rowOut.push(sanitizeCellValue(Array.isArray(src) ? src[c] : ""));
+          }
+          matrix.push(rowOut);
+        }
+
+        try {
+          var summary = await Excel.run(async function (context) {
+            var sheet;
+            var anchor;
+
+            if (targetMode === "new_sheet") {
+              var existing = context.workbook.worksheets;
+              existing.load("items/name");
+              await context.sync();
+              var taken = new Set(existing.items.map(function (s) { return s.name.toLowerCase(); }));
+              var base = sanitizeWorksheetName(chart.title);
+              var chosen = base;
+              var suffix = 2;
+              while (taken.has(chosen.toLowerCase())) {
+                chosen = base.slice(0, 22) + " (" + suffix + ")";
+                suffix += 1;
+              }
+              sheet = context.workbook.worksheets.add(chosen);
+              sheet.activate();
+              anchor = sheet.getRange("A1");
+            } else {
+              sheet = context.workbook.worksheets.getActiveWorksheet();
+              anchor = context.workbook.getSelectedRange().getCell(0, 0);
+            }
+
+            var targetRange = anchor.getResizedRange(matrix.length - 1, colCount - 1);
+            targetRange.values = matrix;
+
+            var headerRange = anchor.getResizedRange(0, colCount - 1);
+            headerRange.format.font.bold = true;
+            headerRange.format.fill.color = "#0F172A";
+            headerRange.format.font.color = "#F8FAFC";
+            targetRange.format.autofitColumns();
+
+            var chartCreated = false;
+            if (els.insertChartChk.checked && colCount >= 2 && matrix.length >= 3) {
+              try {
+                var isNumericX = typeof matrix[1][0] === "number";
+                var cType = isNumericX ? Excel.ChartType.xyscatterLinesNoMarkers : Excel.ChartType.line;
+                var xlChart = sheet.charts.add(cType, targetRange, Excel.ChartSeriesBy.columns);
+                xlChart.title.text = String(chart.title || "DeepChart").slice(0, 120);
+                if (chart.xLabel) xlChart.axes.categoryAxis.title.text = String(chart.xLabel).slice(0, 80);
+                if (chart.yLabel) xlChart.axes.valueAxis.title.text = String(chart.yLabel).slice(0, 80);
+                var rightAnchor = anchor.getOffsetRange(0, colCount + 1);
+                var bottomAnchor = anchor.getOffsetRange(18, colCount + 8);
+                xlChart.setPosition(rightAnchor, bottomAnchor);
+                chartCreated = true;
+              } catch (chartErr) {
+                chartCreated = false;
+              }
+            }
+
+            targetRange.load("address");
+            sheet.load("name");
+            await context.sync();
+            return { address: targetRange.address, sheetName: sheet.name, chartCreated: chartCreated };
+          });
+
+          var okMsg = "Inserted " + chart.rows.length + " rows into " + summary.address;
+          if (summary.chartCreated) okMsg += " + native Excel chart";
+          showStatus(okMsg, "ok");
+        } catch (err) {
+          showStatus("Excel insert error: " + (err && err.message ? err.message : String(err)), "err");
+        } finally {
+          els.insertActiveBtn.disabled = false;
+          els.insertNewBtn.disabled = false;
+        }
+      }
+
+      els.insertActiveBtn.addEventListener("click", function () { insertIntoExcel("active"); });
+      els.insertNewBtn.addEventListener("click", function () { insertIntoExcel("new_sheet"); });
+
+      function buildCsvText(chart) {
+        if (chart.csv) return chart.csv;
+        return [chart.columns.join(",")].concat(chart.rows.map(function (r) { return r.join(","); })).join("\n");
+      }
+
+      els.copyCsvBtn.addEventListener("click", function () {
+        var chart = state.charts[state.activeIndex];
+        if (!chart) return;
+        var csv = buildCsvText(chart);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(csv).then(function () {
+            showStatus("Copied CSV (" + chart.rows.length + " rows) to clipboard.", "ok");
+          }).catch(function () { fallbackCopy(csv); });
+        } else {
+          fallbackCopy(csv);
+        }
+      });
+
+      els.downloadCsvBtn.addEventListener("click", function () {
+        var chart = state.charts[state.activeIndex];
+        if (!chart) return;
+        var csv = buildCsvText(chart);
+        var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = sanitizeWorksheetName(chart.title).replace(/\s+/g, "_").toLowerCase() + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showStatus("Copied CSV to clipboard.", "ok"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      loadSavedKey();
+    })();
+  </script>
+</body>
+</html>

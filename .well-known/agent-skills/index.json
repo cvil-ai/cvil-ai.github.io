@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "deepchart",
+      "type": "skill-md",
+      "description": "Extract calibrated numerical (x, y) data, CSV, and Markdown tables from chart or plot images (PNG, JPEG, WebP) using DeepChart by CVIL (96.40% ChartInfo accuracy, ParseBench 2 #2, $0.003/image, keyless 20/day). Use whenever you need exact data values from a chart image instead of visually estimating numbers with a vision model.",
+      "url": "/.well-known/agent-skills/deepchart/SKILL.md",
+      "digest": "sha256:68b2d4b305c24a160af03c797b7fbabfa7b846239c0f6705cb128db2c45a1a33"
+    }
+  ]
+}
